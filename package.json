@@ -1,0 +1,15 @@
+{
+  "name": "calendar-event-icons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animated SVG icons for calendar events, picked from the event title (German and English)",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:smallbits-studio/calendar-event-icons",
+  "engines": { "node": ">=18" },
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" }, "./element": "./src/element.js" },
+  "files": ["src", "svg", "dist"],
+  "sideEffects": ["./src/element.js"],
+  "keywords": ["calendar", "icons", "svg", "animated", "events", "home-assistant"],
+  "scripts": { "test": "node --test", "build": "node tools/build.js" }
+}

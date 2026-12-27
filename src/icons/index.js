@@ -1,0 +1,21 @@
+import basics from './basics.js';
+import sport from './sport.js';
+import travel from './travel.js';
+import home from './home.js';
+import fun from './fun.js';
+import life from './life.js';
+import holidays from './holidays.js';
+import animals from './animals.js';
+import food from './food.js';
+import everyday from './everyday.js';
+import vehicles from './vehicles.js';
+import sport2 from './sport2.js';
+import house from './house.js';
+import office from './office.js';
+import body from './body.js';
+import play from './play.js';
+import seasons from './seasons.js';
+import flags from './flags.js';
+
+export const GROUPS = { basics, sport, travel, home, fun, life, holidays, animals, food, everyday, vehicles, sport2, house, office, body, play, seasons, flags };
+export const ICONS = Object.freeze(Object.assign({}, ...Object.values(GROUPS)));
