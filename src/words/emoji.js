@@ -12,4 +12,5 @@ export default {
   sun: '☀🌞', rain: '🌧', snowflake: '❄', winter: '⛄☃', rainbow: '🌈', moon: '🌙🌕', thunderstorm: '⛈', flower: '🌸🌼💐', tulip: '🌷', rose: '🌹', sunflower: '🌻', leaf: '🍂🍁', clover: '🍀',
   church: '⛪', rocket: '🚀', fire: '🔥', umbrella: '☔☂', police: '🚓', firetruck: '🚒', ambulance: '🚑', ballot: '🗳', scales: '⚖', idea: '💡', clock: '⏰',
   gravestone: '🪦', fuel: '⛽', mosque: '🕌', kebab: '🥙', krampus: '👹', wrestling: '🤼', invoice: '🧾', blasting: '🧨💣',
+  'city-newyork': '🗽', 'city-tokyo': '🗼', 'city-sanfrancisco': '🌉', 'city-mecca': '🕋', 'city-kyoto': '⛩', starofdavid: '✡🕍', lotus: '🪷', diya: '🪔', redlantern: '🏮', goose: '🪿',
 };

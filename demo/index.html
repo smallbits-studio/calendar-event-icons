@@ -713,6 +713,130 @@ const main = {
 
 return { default: main };
 })();
+modules['src/icons/shapes.js'] = (() => {
+/* Short forms for the drawings in cities*.js and holidays2.js. */
+const cls = name => (name ? `class="${name}" ` : '');
+const fill = (d, color, move) => `<path ${cls(move)}d="${d}" fill="${color}"/>`;
+const line = (d, color, width = 3, move) => `<path ${cls(move)}d="${d}" stroke="${color}" stroke-width="${width}"/>`;
+const dot = (x, y, r, color, move) => `<circle ${cls(move)}cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+const box = (x, y, w, h, color) => fill(`M${x} ${y} h${w} v${h} h${-w} Z`, color);
+/* Openings with a round top, all the same size: x values, top, width, height */
+const arches = (xs, y, w, h, color) => fill(xs.map(x => `M${x} ${y + h} V${y + w / 2} a${w / 2} ${w / 2} 0 0 1 ${w} 0 V${y + h} Z`).join(' '), color);
+const water = (y = 42, color = '#42a5f5') => line(`M4 ${y} Q9 ${y - 4} 14 ${y} T24 ${y} T34 ${y} T44 ${y}`, color, 3.4, 'drift');
+const ground = (color = '#66bb6a') => line('M4 44.5 H44', color, 4);
+const move = (name, body) => `<g class="${name}">${body}</g>`;
+
+return { fill, line, dot, box, arches, water, ground, move };
+})();
+modules['src/icons/holidays2.js'] = (() => {
+const { box, dot, fill, ground, line, move } = modules['src/icons/shapes.js'];
+
+const flame = (x, y, s = 1) => `<path class="flame" d="M${x} ${y - 6 * s} Q${x + 4 * s} ${y - 1 * s} ${x} ${y + 1 * s} Q${x - 4 * s} ${y - 1 * s} ${x} ${y - 6 * s} Z"/>`;
+const leaves = (points, color) => fill(points.map(([x, y, a, b]) => `M${x} ${y} Q${x + a} ${y + b * 0.2} ${x + a} ${y + b} Q${x + a * 0.2} ${y + b} ${x} ${y} Z`).join(' '), color);
+const petals = (x, y, r, n, color) => Array.from({ length: n }, (_, i) => dot(+(x + r * Math.cos(2 * Math.PI * i / n - 1.57)).toFixed(1), +(y + r * Math.sin(2 * Math.PI * i / n - 1.57)).toFixed(1), r * 0.72, color)).join('');
+
+const main = {
+  palmsunday: move('tilt', line('M22 46 Q21 24 30 4', '#8d9e3b', 3) + leaves([[23, 36, -14, -9], [22, 30, -16, -10], [23, 23, -15, -10], [25, 16, -12, -10], [23, 36, 15, -5], [23, 30, 17, -7], [24, 23, 17, -8], [26, 16, 15, -8]], '#66bb6a')) + line('M17 40 Q23 36 28 41 M22 39 L17 46 M23 39 L29 46', '#ab47bc', 3),
+  goodfriday: fill('M2 45 Q24 30 46 45 Z', '#6d7a52') + line('M24 4 V39 M11 15 H37', '#8d5a3b', 6) + fill('M11 12 Q18 20 24 14 Q30 20 37 12 L35 30 Q33 24 32 18 Q28 21 24 18 Q20 21 16 18 Q15 24 13 30 Z', '#8e24aa', 'drift'),
+  corpuschristi: line('M24 1 V8 M20.5 4 H27.5', '#ffca28', 2.6) + line('M24 19 L24 7 M24 19 L33 9.5 M24 19 L36.5 19 M24 19 L33 28.5 M24 19 L15 28.5 M24 19 L11.5 19 M24 19 L15 9.5', '#ffca28', 3.6, 'glow') + dot(24, 19, 8.4, '#f9a825') + dot(24, 19, 5.6, '#fafafa') + line('M24 16 V22 M21.5 18.5 H26.5', '#c9973a', 1.6) + line('M24 29 V40', '#ffca28', 4) + dot(24, 34, 3.4, '#f9a825') + fill('M13 45 Q15 39 24 39 Q33 39 35 45 Z', '#ffca28'),
+  maypole: line('M24 9 V44', '#fafafa', 4) + line('M22.5 18 L25.5 15 M22.5 28 L25.5 25 M22.5 36 L25.5 33 M22.5 43 L25.5 40', '#1e88e5', 2.4) + fill('M24 0 L29 7 H26.5 L31 13 H17 L21.5 7 H19 Z', '#43a047') + `<ellipse cx="24" cy="21" rx="12" ry="3.6" stroke="#43a047" stroke-width="4"/>` + line('M13 24 Q9 31 12 38 M35 24 Q39 31 36 38', '#ef5350', 2.6, 'drift') + line('M18 25 Q15 32 18 39 M30 25 Q33 32 30 39', '#ffca28', 2.6, 'drift') + ground(),
+  womensday: move('beat soft', `<circle cx="24" cy="16" r="11.5" stroke="#ab47bc" stroke-width="5"/>` + line('M24 28 V45 M16 37 H32', '#ab47bc', 5)) + petals(24, 16, 3.6, 5, '#ffca28') + dot(24, 16, 2, '#fb8c00'),
+  aprilfools: move('tilt', fill('M9 33 Q9 16 3 14 Q9 5 17 13 Q20 3 24 2 Q28 3 31 13 Q39 5 45 14 Q39 16 39 33 Z', '#e53935') + fill('M17 13 Q20 3 24 2 Q28 3 31 13 Q32 22 31 33 H17 Q16 22 17 13 Z', '#43a047') + dot(4, 15, 3.4, '#ffca28') + dot(24, 3.5, 3.4, '#ffca28') + dot(44, 15, 3.4, '#ffca28') + fill('M8 32 L12 42 L18 34 L24 44 L30 34 L36 42 L40 32 Z', '#ffca28') + line('M8 32 H40', '#fafafa', 4)),
+  poppy: move('nudge', line('M24 45 Q26 36 24 28', '#558b2f', 3.4) + fill('M25 41 Q35 40 38 32 Q28 31 25 41 Z', '#66bb6a') + dot(24, 11, 9.5, '#e53935') + dot(14, 18, 9.5, '#ef5350') + dot(34, 18, 9.5, '#ef5350') + dot(24, 24, 9.5, '#d32f2f') + dot(24, 18, 5.4, '#263238') + line('M24 15 V21 M21 18 H27', '#9ccc65', 1.6)),
+  harvest: line('M12 24 L8 6 M17 23 L15 3', '#e0b04c', 2.4) + line('M8 6 h.1 M6 10 h.1 M11 10 h.1 M8 14 h.1 M12.5 15 h.1 M15 3 h.1 M13 7 h.1 M18 7 h.1 M14 11 h.1 M18.5 11 h.1', '#ffca28', 4) + dot(32, 19, 9.5, '#fb8c00') + line('M32 10 Q28 19 32 28 M32 10 Q36 19 32 28', '#e65100', 1.8) + line('M32 9 L34 5', '#558b2f', 3) + dot(18, 22, 6, '#e53935') + line('M18 16 L19 13', '#6d4c41', 2) + fill('M4 26 H44 L39 44 H9 Z', '#b9814f') + line('M5 26 H43', '#e0b680', 3.6) + line('M9 32 H39 M10 38 H38 M17 28 L18 43 M24 28 V43 M31 28 L30 43', '#8d5a3b', 1.8),
+  lucia: fill('M8 45 Q9 34 24 34 Q39 34 40 45 Z', '#fafafa') + line('M18 38 L24 43 L30 38', '#e53935', 3) + fill('M11 38 Q10 16 24 16 Q38 16 37 38 L32 38 V26 H16 V38 Z', '#ffca28') + dot(24, 27, 8.6, '#f6c9a4') + line('M20.5 27 h.1 M27.5 27 h.1', '#3e2723', 2.4) + line('M21.5 31 Q24 33 26.5 31', '#a1583a', 1.8) + line('M14 9.5 V16 M24 8 V14 M34 9.5 V16', '#fafafa', 3.4) + flame(14, 6.5, 0.9) + flame(24, 5, 0.9) + flame(34, 6.5, 0.9) + line('M12 19 Q24 12 36 19', '#43a047', 5) + line('M17 17 h.1 M31 17 h.1 M24 15.5 h.1', '#e53935', 2.6),
+  barbara: line('M24 30 Q22 16 13 7 M24 30 Q26 14 36 4 M23 20 Q31 18 39 17', '#6d4c41', 3) + petals(13, 8, 3.4, 5, '#f8bbd0') + dot(13, 8, 1.6, '#ec407a') + petals(35, 6, 3.4, 5, '#f8bbd0') + dot(35, 6, 1.6, '#ec407a') + petals(39, 19, 3, 5, '#f8bbd0') + dot(39, 19, 1.5, '#ec407a') + petals(24, 15, 3, 5, '#fce4ec') + dot(24, 15, 1.5, '#ec407a') + fill('M16 28 H32 L35 37 Q35 45 29 45 H19 Q13 45 13 37 Z', '#4fc3f7') + line('M17 37 Q17 41 20 42', '#e1f5fe', 2.2),
+  goose: move('tilt', fill('M4 29 Q12 32 18 27 Q17 18 18 11 Q19 3 26 3 Q33 4 32 11 Q29 19 30 24 Q43 25 43 33 Q41 41 28 41 Q9 41 4 29 Z', '#fafafa') + fill('M31.5 8 L41 11.5 L31.5 13.5 Z', '#fb8c00') + line('M27 9 h.1', '#263238', 2.8) + fill('M13 32 Q22 26 33 30 Q30 38 20 37 Q15 36 13 32 Z', '#cfd8dc')) + line('M22 41 V45 H26 M30 41 V45 H34', '#fb8c00', 2.6),
+  starofdavid: move('beat soft', line('M24 4 L41 34 H7 Z M24 44 L7 14 H41 Z', '#42a5f5', 4.4)),
+  lotus: fill('M24 34 Q2 36 3 21 Q14 20 24 34 Q34 20 45 21 Q46 36 24 34 Z', '#ec407a') + fill('M24 35 Q8 30 11 12 Q22 18 24 35 Q26 18 37 12 Q40 30 24 35 Z', '#f48fb1') + fill('M24 35 Q14 22 24 6 Q34 22 24 35 Z', '#f8bbd0') + fill('M24 30 Q20 24 24 18 Q28 24 24 30 Z', '#ffca28', 'glow') + line('M5 41 Q14 36 24 40 Q34 36 43 41', '#43a047', 4),
+  diya: '<path class="flame" d="M24 2 Q34 14 24 25 Q14 14 24 2 Z"/>' + fill('M24 11 Q28.5 18 24 24 Q19.5 18 24 11 Z', '#fff59d') + fill('M3 25 Q24 33 45 25 Q42 43 24 43 Q6 43 3 25 Z', '#c0562f') + fill('M3 25 Q24 18 45 25 Q24 33 3 25 Z', '#8d3a1c') + line('M11 34 h.1 M18 37 h.1 M24 38 h.1 M30 37 h.1 M37 34 h.1', '#ffca28', 3.4) + line('M24 24 V28', '#fafafa', 2.6),
+  colorpowder: move('beat soft', fill('M24 24 Q14 18 13 9 Q17 2 24 6 Q31 1 35 9 Q33 18 24 24 Z', '#ec407a') + fill('M24 24 Q14 14 6 17 Q1 23 6 28 Q14 32 24 24 Z', '#ffca28') + fill('M24 24 Q34 14 42 17 Q47 23 42 28 Q34 32 24 24 Z', '#26c6da') + dot(24, 23, 6, '#ab47bc')) + line('M8 9 h.1 M41 8 h.1 M18 30 h.1', '#66bb6a', 3.6) + fill('M9 33 H39 Q38 45 24 45 Q10 45 9 33 Z', '#c98a4b') + fill('M11 33 Q24 24 37 33 Z', '#66bb6a'),
+  redlantern: line('M24 1 V7', '#ffca28', 2.6) + move('tilt', `<ellipse cx="24" cy="20" rx="17" ry="12" fill="#e53935"/>` + line('M24 8 V32 M16 10 Q10 20 16 30 M32 10 Q38 20 32 30', '#ffca28', 2) + line('M17 8.5 H31 M17 31.5 H31', '#ffca28', 4) + line('M24 33 V39', '#ffca28', 2.4) + line('M21 39 V46 M24 39 V46 M27 39 V46', '#e53935', 2.4)),
+  kinara: [6, 12, 18, 24, 30, 36, 42].map((x, i) => line(`M${x} ${i === 3 ? 13 : 16} V29`, i < 3 ? '#e53935' : i === 3 ? '#546e7a' : '#43a047', 4) + flame(x, i === 3 ? 9 : 12, 0.95)).join('') + fill('M3 30 H45 L39 36 H28 V41 H36 V45 H12 V41 H20 V36 H9 Z', '#8d5a3b'),
+};
+
+return { default: main };
+})();
+modules['src/icons/cities.js'] = (() => {
+/* Landmarks of European cities, "city-" + English name. */
+const { arches, box, dot, fill, ground, line, move, water } = modules['src/icons/shapes.js'];
+
+const house = (x, y, color, gable) => fill(`M${x} 38 V${y + 6} ${gable} V38 Z`, color) + box(x + 2.5, y + 9, 2.6, 4, '#e1f5fe') + box(x + 6.9, y + 9, 2.6, 4, '#e1f5fe') + box(x + 2.5, y + 17, 2.6, 4, '#e1f5fe') + box(x + 6.9, y + 17, 2.6, 4, '#e1f5fe');
+const twinTower = (x, wall, roof) => box(x, 17, 11, 27, wall) + fill(`M${x - 1} 17 Q${x - 1} 8 ${x + 5.5} 6 Q${x + 12} 8 ${x + 12} 17 Z`, roof) + line(`M${x + 5.5} 2 V6`, '#ffca28', 2.4) + arches([x + 3.5], 21, 4, 8, '#5d2e1f');
+const spire = (x, top, w, color) => fill(`M${x} 44 L${x + w * 0.12} ${top + 14} Q${x + w * 0.25} ${top + 5} ${x + w / 2} ${top} Q${x + w * 0.75} ${top + 5} ${x + w * 0.88} ${top + 14} L${x + w} 44 Z`, color);
+const onion = (x, y, r, color, stripe) => fill(`M${x} ${y - r * 1.7} Q${x + r * 0.2} ${y - r} ${x + r * 0.8} ${y - r * 0.6} Q${x + r * 1.4} ${y + r * 0.2} ${x + r * 0.7} ${y + r * 0.8} H${x - r * 0.7} Q${x - r * 1.4} ${y + r * 0.2} ${x - r * 0.8} ${y - r * 0.6} Q${x - r * 0.2} ${y - r} ${x} ${y - r * 1.7} Z`, color) + line(`M${x - r * 0.75} ${y + r * 0.2} Q${x} ${y - r * 0.2} ${x + r * 0.6} ${y - r * 0.6}`, stripe, 1.8);
+
+const main = {
+  'city-paris': line('M24 2 V8', '#c98a4b', 2.6) + fill('M21.5 7 H26.5 L29 20 Q31 34 41 45 H32 Q29 36 24 36 Q19 36 16 45 H7 Q17 34 19 20 Z', '#c98a4b') + line('M17.5 20 H30.5 M13.5 32 H34.5', '#7a4a2b', 3) + dot(24, 2.6, 2, '#fff176', 'glow'),
+  'city-london': fill('M17 11 L24 1 L31 11 Z', '#546e7a') + box(15, 11, 18, 17, '#e0b680') + box(17, 28, 14, 17, '#c99a5b') + dot(24, 19.5, 6.6, '#fafafa') + line('M24 15.5 V19.5 L27 21.5', '#263238', 2) + line('M21 32 V41 M27 32 V41', '#8d6233', 2.4) + ground(),
+  'city-rome': fill('M3 22 Q4 11 14 8 L29 7 L30 14 L37 15 L38 22 L45 24 V43 H3 Z', '#e0b680') + arches([8, 15, 22], 11, 4, 6, '#7a4a2b') + arches([6, 13, 20, 27, 33.5], 20, 4, 7, '#7a4a2b') + arches([5, 12, 19, 26, 33, 39.5], 32, 4.2, 9, '#7a4a2b') + ground('#a1887f'),
+  'city-pisa': `<g transform="rotate(10 24 44)">${box(17, 9, 15, 35, '#fafafa')}${box(19, 4, 11, 6, '#eceff1')}${arches([18.5, 23, 27.5], 13, 3, 5, '#78909c')}${arches([18.5, 23, 27.5], 21, 3, 5, '#78909c')}${arches([18.5, 23, 27.5], 29, 3, 5, '#78909c')}${line('M15.5 10.5 H33.5 M15.5 19 H33.5 M15.5 27 H33.5 M15.5 35.5 H33.5', '#cfd8dc', 2.4)}</g>${ground()}`,
+  'city-venice': move('drift', fill('M2 24 Q8 34 24 34 Q38 34 42 18 L46 18 L45 23 Q43 41 25 41 Q7 41 2 24 Z', '#607d8b') + line('M42 18 L46 18 M43 22 L46 22', '#ffca28', 2.2) + line('M12 32 H26', '#e53935', 3.4) + dot(31, 8, 4, '#f0b48a') + line('M26 5.5 H36', '#ffe082', 2.6) + line('M31 14 V23', '#fafafa', 6.4) + line('M28.5 15 H33.5 M28.5 19 H33.5', '#1e88e5', 1.8) + line('M30 25 V32', '#37474f', 5) + line('M22 9 L38 38', '#c98a4b', 2.4)) + water(44),
+  'city-florence': box(6, 27, 36, 17, '#fff3e0') + fill('M9 27 Q10 11 24 9 Q38 11 39 27 Z', '#e2703a') + line('M24 10 V26 M17 12 Q14 18 14 26 M31 12 Q34 18 34 26', '#ffccbc', 1.8) + box(21.5, 4, 5, 6, '#fafafa') + dot(24, 3, 1.6, '#ffca28') + line('M6 28 H42', '#2e7d32', 2.4) + dot(12, 35, 2.8, '#6d4c41') + dot(36, 35, 2.8, '#6d4c41') + arches([20.5], 32, 7, 12, '#6d4c41'),
+  'city-milan': fill('M4 45 V24 L14 18 L24 9 L34 18 L44 24 V45 Z', '#f8e1dc') + line('M5 25 V16 M14.5 19 V10 M24 10 V3 M33.5 19 V10 M43 25 V16', '#f8e1dc', 2.8) + dot(24, 3, 2, '#ffca28') + line('M14.5 21 V44 M33.5 21 V44', '#cfa79f', 2) + arches([20], 31, 8, 14, '#6d4c41') + arches([7, 37], 34, 4, 11, '#6d4c41') + dot(24, 22, 3.4, '#4fc3f7', 'glow'),
+  'city-berlin': fill('M13 9 H35 V14 H41 V22 H7 V14 H13 Z', '#e0c08a') + line('M9 26 V41 M17 26 V41 M24.2 26 V41 M31 26 V41 M39 26 V41', '#d1aa6c', 4) + line('M5 23 H43 M5 43.5 H43', '#c99a5b', 3) + move('nudge', fill('M18 8 L20 3 L23 5 L26 1 L29 5 L31 8 Z', '#4db6ac')),
+  'city-munich': box(17, 26, 14, 18, '#c0673f') + fill('M17 26 L24 17 L31 26 Z', '#8d3f28') + twinTower(6, '#c0673f', '#4db6ac') + twinTower(31, '#c0673f', '#4db6ac') + arches([21], 33, 6, 11, '#5d2e1f'),
+  'city-cologne': fill('M6 45 V22 L13 2 L20 22 H28 L35 2 L42 22 V45 Z', '#78909c') + line('M13 10 V20 M35 10 V20 M6 25 H42', '#455a64', 2) + fill('M20 25 L24 16 L28 25 Z', '#90a4ae') + arches([10.5, 32.5], 28, 5, 9, '#37474f') + arches([20], 33, 8, 12, '#37474f') + dot(24, 28, 2.4, '#4fc3f7', 'glow'),
+  'city-hamburg': fill('M6 25 V12 Q10 4 15 11 Q20 18 25 9 Q31 1 36 9 Q39 13 42 8 V25 Z', '#81d4fa') + line('M12 15 V22 M19 17 V22 M26 13 V22 M33 11 V22', '#e1f5fe', 2, 'glow') + box(6, 26, 36, 13, '#a5432d') + box(10, 29, 3, 6, '#4e1c12') + box(18, 29, 3, 6, '#4e1c12') + box(26, 29, 3, 6, '#4e1c12') + box(34, 29, 3, 6, '#4e1c12') + water(43),
+  'city-vienna': fill('M12 45 V20 L16 2 L20 20 V45 Z', '#b0a58f') + line('M12 26 H20 M16 9 V18', '#6d6455', 2) + fill('M20 32 L25 17 H40 L45 32 Z', '#2e7d32') + line('M23 28 L27 23 L31 28 L35 23 L39 28 L42 25', '#ffca28', 2.6) + line('M26 20 H39', '#fafafa', 2) + box(20, 32, 24, 13, '#d7ccb8') + arches([24, 31, 38], 35, 3.6, 8, '#5d4037') + arches([14], 34, 4, 11, '#5d4037'),
+  'city-salzburg': fill('M2 45 Q8 26 18 23 H34 Q42 27 46 45 Z', '#558b2f') + box(11, 14, 27, 11, '#fafafa') + box(8, 11, 8, 14, '#eceff1') + box(24, 8, 9, 14, '#eceff1') + fill('M7 11 L12 5 L17 11 Z M23 8 L28.5 2 L34 8 Z', '#c62828') + box(19, 17, 2.4, 3, '#455a64') + box(27, 13, 2.4, 3, '#455a64') + box(35, 17, 2, 3, '#455a64') + box(16, 36, 16, 9, '#fff3e0') + fill('M17 36 Q17 29 24 28 Q31 29 31 36 Z', '#4db6ac') + line('M24 25 V28', '#ffca28', 2),
+  'city-graz': fill('M2 45 Q12 36 24 36 Q36 36 46 45 Z', '#558b2f') + box(14, 14, 20, 26, '#fafafa') + fill('M12 13 L18 5 H30 L36 13 Z', '#a5432d') + line('M24 1 V5', '#ffca28', 2.4) + box(11, 28, 26, 5, '#8d5a3b') + dot(24, 20, 6.4, '#263238') + line('M24 16 V20 L27.5 22', '#ffca28', 2.2) + arches([21.5], 35, 5, 6, '#5d4037'),
+  'city-innsbruck': fill('M2 28 L13 6 L22 20 L33 3 L46 28 Z', '#78909c') + fill('M9.5 13 L13 6 L17.5 13 L13.5 15 Z M28.5 10 L33 3 L37 10.5 L32.5 13 Z', '#fafafa') + box(6, 23, 36, 22, '#fff3e0') + fill('M12 32 L16 22 H32 L36 32 Z', '#ffca28') + line('M19 23 L17 31 M24 23 V31 M29 23 L31 31', '#f9a825', 1.6) + box(14, 32, 20, 6, '#a5432d') + arches([16, 26], 39, 6, 6, '#5d4037'),
+  'city-hallstatt': fill('M2 36 L14 8 L25 24 L36 4 L46 30 V38 H2 Z', '#4f7a5a') + fill('M10.5 16 L14 8 L18.5 14.5 Z M31.5 12 L36 4 L39.5 13 Z', '#fafafa') + box(21, 24, 6, 14, '#fafafa') + fill('M20 24 L24 10 L28 24 Z', '#455a64') + box(6, 30, 11, 8, '#ffcc80') + fill('M4 30 L11.5 24 L19 30 Z', '#8d5a3b') + box(31, 30, 11, 8, '#f8bbd0') + fill('M29 30 L36.5 24 L44 30 Z', '#8d5a3b') + water(43),
+  'city-lucerne': box(28, 14, 11, 26, '#d7b377') + fill('M26 15 L33.5 2 L41 15 Z', '#a5432d') + box(32, 19, 3, 4, '#5d4037') + fill('M2 28 L6 22 H42 L46 28 Z', '#8d4a30') + box(3, 28, 42, 6, '#7a4a2b') + line('M6 31 H42', '#ec407a', 1.8) + line('M8 34 V42 M18 34 V42 M40 34 V42', '#5d3420', 3) + water(43),
+  'city-zermatt': fill('M2 45 L18 24 L23 5 Q26 1 29 6 L33 22 L46 45 Z', '#78909c') + fill('M18 24 L23 5 Q26 1 27 4 L25 18 L28 25 L22 32 L14 39 L11 34 Z', '#fafafa') + fill('M2 45 L10 36 L18 42 L28 35 L38 41 L46 45 Z', '#558b2f') + dot(40, 9, 4, '#ffca28', 'glow'),
+  'city-geneva': fill('M2 36 L14 26 L22 31 L36 22 L46 32 V38 H2 Z', '#546e7a') + line('M20 38 Q20 12 23 3', '#e1f5fe', 5) + line('M23 4 Q33 8 34 34 M23 8 Q28 14 28 34', '#81d4fa', 3, 'glow') + water(41, '#1e88e5') + water(45),
+  'city-amsterdam': house(4, 10, '#a5432d', 'L8 16 V12 H12 V16 L16 16') + house(18, 4, '#37474f', 'Q19 9 21 9 Q21 4 24 4 Q27 4 27 9 Q29 9 30 10') + house(32, 10, '#c98a4b', 'L38 9 L44 16') + water(43),
+  'city-brussels': line('M24 6 L9 15 V32 L24 42 L39 32 V15 Z M24 6 V42 M9 15 L39 32 M39 15 L9 32', '#90a4ae', 2.6) + [[24, 6], [9, 15], [39, 15], [24, 24], [9, 32], [39, 32], [24, 42]].map(([x, y]) => dot(x, y, 5, '#cfd8dc') + line(`M${x - 2} ${y - 1.5} h.1`, '#fff', 2.4)).join(''),
+  'city-copenhagen': fill('M8 42 Q10 30 20 31 Q32 26 38 42 Z', '#78909c') + dot(22, 8, 4.4, '#4db6ac') + line('M18.5 8 Q17 13 19 17', '#2e8b7f', 3.4) + line('M22 14 Q20 20 23 26', '#4db6ac', 7) + line('M21 16 L15 23 L18 29', '#4db6ac', 3) + line('M23 27 Q32 25 34 32 Q35 36 41 34', '#26a69a', 6) + fill('M39 34 L46 28 L44 35 L47 40 Z', '#26a69a') + water(44),
+  'city-reykjavik': fill('M3 45 V40 L7 40 V35 H11 V29 H14 V22 H17 V14 H20 V8 L24 2 L28 8 V14 H31 V22 H34 V29 H37 V35 H41 V40 H45 V45 Z', '#cfd8dc') + line('M20 15 V37 M28 15 V37 M15.5 30 V43 M32.5 30 V43', '#90a4ae', 1.8) + arches([22.3], 14, 3.4, 9, '#455a64') + arches([21], 34, 6, 11, '#455a64'),
+  'city-lisbon': line('M24 11 L31 3 M18 3 H42', '#90a4ae', 2.4) + fill('M7 15 Q7 11 11 11 H37 Q41 11 41 15 V37 H7 Z', '#ffca28') + box(7, 26, 34, 3, '#fafafa') + box(11, 16, 7, 8, '#e1f5fe') + box(20.5, 16, 7, 8, '#e1f5fe') + box(30, 16, 7, 8, '#e1f5fe') + dot(24, 33, 2.6, '#fff8e1', 'glow') + dot(15, 38, 4, '#37474f') + dot(33, 38, 4, '#37474f') + line('M4 44 H44', '#90a4ae', 3),
+  'city-barcelona': spire(4, 12, 10, '#c99a5b') + spire(13, 4, 11, '#d7b377') + spire(24, 4, 11, '#d7b377') + spire(34, 12, 10, '#c99a5b') + line('M18.5 14 V28 M29.5 14 V28 M9 23 V32 M39 23 V32', '#7a4a2b', 2.2) + dot(18.5, 4, 2, '#ef5350') + dot(29.5, 4, 2, '#ef5350') + dot(9, 12, 1.8, '#66bb6a') + dot(39, 12, 1.8, '#66bb6a') + arches([20], 34, 8, 11, '#5d4037'),
+  'city-prague': box(5, 14, 14, 26, '#8d7a62') + fill('M4 14 L9 3 H15 L20 14 Z', '#455a64') + arches([9.5], 18, 5, 7, '#ffca28') + fill('M2 27 H46 V41 H40 A6 6 0 0 0 28 41 H24 A6 6 0 0 0 12 41 H2 Z', '#b0a08a') + line('M2 27 H46', '#d7ccb8', 2.6) + line('M27 19 V25 M37 19 V25', '#455a64', 3.4) + dot(27, 16, 2, '#455a64') + dot(37, 16, 2, '#455a64') + water(44),
+  'city-budapest': box(4, 26, 40, 13, '#fafafa') + fill('M16 22 Q16 11 24 9 Q32 11 32 22 Z', '#c62828') + box(16, 21, 16, 8, '#eceff1') + line('M24 2 V9', '#c62828', 2.6) + fill('M4 26 L7 14 L10 26 Z M38 26 L41 14 L44 26 Z', '#c62828') + arches([6, 11.5, 17, 22.2, 27.5, 33, 38.5], 30, 3.4, 7, '#8d6e63') + water(43),
+  'city-athens': fill('M3 17 L24 4 L45 17 Z', '#f5e6c8') + fill('M14 15 L24 9 L34 15 Z', '#d1aa6c') + box(5, 17, 38, 4, '#e0c08a') + line('M9 24 V38 M16.5 24 V38 M24 24 V38 M31.5 24 V38 M39 24 V38', '#f5e6c8', 4.4) + line('M5 40.5 H43 M3 44.5 H45', '#d1aa6c', 3),
+  'city-santorini': fill('M2 45 V32 L20 24 L46 30 V45 Z', '#8d6e63') + box(4, 28, 18, 14, '#fafafa') + fill('M5 28 Q5 17 13 16 Q21 17 21 28 Z', '#1e88e5') + line('M13 11 V16 M11 13 H15', '#fafafa', 2) + box(24, 20, 18, 22, '#eceff1') + fill('M27 20 Q27 11 33 10 Q39 11 39 20 Z', '#1e88e5') + arches([10], 33, 6, 9, '#1565c0') + arches([30], 31, 6, 11, '#1565c0') + dot(33, 25, 1.8, '#1565c0') + water(45),
+  'city-istanbul': line('M4 14 V43 M44 14 V43 M10.5 20 V43 M37.5 20 V43', '#cfd8dc', 3) + fill('M2 14 L4 5 L6 14 Z M42 14 L44 5 L46 14 Z', '#546e7a') + fill('M13 24 Q14 12 24 11 Q34 12 35 24 Z', '#78909c') + fill('M9 32 Q10 24 17 24 H31 Q38 24 39 32 Z', '#90a4ae') + box(8, 32, 32, 13, '#e8a08a') + arches([12, 17, 27.5, 32.5], 34, 3.4, 6, '#fff3e0') + arches([21.5], 34, 5, 11, '#5d4037') + line('M24 5 V11', '#ffca28', 2.4),
+  'city-moscow': box(10, 27, 28, 18, '#c62828') + box(6, 24, 8, 21, '#e57373') + box(34, 24, 8, 21, '#e57373') + box(19, 19, 10, 26, '#ef5350') + onion(10, 20, 5, '#43a047', '#fff176') + onion(38, 20, 5, '#1e88e5', '#fafafa') + onion(24, 13, 6, '#ffca28', '#e53935') + arches([21], 33, 6, 12, '#4a1010') + arches([8, 36], 31, 4, 7, '#4a1010'),
+};
+
+return { default: main };
+})();
+modules['src/icons/cities2.js'] = (() => {
+/* Landmarks of cities outside Europe, "city-" + English name. */
+const { arches, box, dot, fill, ground, line, move, water } = modules['src/icons/shapes.js'];
+
+const pyramid = (x, top, right, bottom, light, dark) => fill(`M${x} ${top} L${right} ${bottom} H${2 * x - right} Z`, light) + fill(`M${x} ${top} L${right} ${bottom} H${x + (right - x) * 0.25} Z`, dark);
+const tower = (x, color) => fill(`M${x} 45 V22 H${x + 2} V14 H${x + 4} V9 H${x + 8} V14 H${x + 10} V22 H${x + 12} V45 Z`, color) + line(`M${x + 6} 2 V9`, color, 2.4) + line(`M${x + 3} 27 H${x + 9} M${x + 3} 33 H${x + 9} M${x + 3} 39 H${x + 9} M${x + 5} 18 H${x + 7}`, '#e1f5fe', 2);
+const roof = (y, half, h) => fill(`M24 ${y} Q26 ${y + h * 0.7} ${24 + half} ${y + h} H${24 - half} Q22 ${y + h * 0.7} 24 ${y} Z`, '#1e88e5') + line(`M${24 - half} ${y + h} H${24 + half}`, '#ffca28', 2.4);
+
+const main = {
+  'city-newyork': fill('M14 45 Q12 30 18 27 H33 Q38 31 37 45 Z', '#4db6ac') + line('M19 32 Q26 36 34 44 M20 38 Q25 40 28 45', '#2e8b7f', 2) + line('M17 29 L11 12', '#4db6ac', 5) + line('M8 11 H14', '#ffca28', 3.6) + fill('M11 1 Q16 6 11 10 Q6 6 11 1 Z', '#ffb300', 'glow') + box(23, 22, 6, 7, '#4db6ac') + dot(26, 18, 6.4, '#80cbc4') + line('M19 13 L16 8 M22.5 11 L21 5 M26 10 V3.5 M29.5 11 L31 5 M33 13 L36 8', '#4db6ac', 2.6) + line('M19.5 14.5 Q26 10 32.5 14.5', '#4db6ac', 3.4) + line('M24 18 h.1 M28 18 h.1', '#1b5e56', 2) + line('M24.5 21.5 H27.5', '#1b5e56', 1.6),
+  'city-sanfrancisco': line('M2 14 Q8 22 13 8 Q24 40 35 8 Q40 22 46 14', '#ff7043', 2.4) + line('M18.5 21 V32 M24 25 V32 M29.5 21 V32 M7 17 V32 M41 17 V32', '#ff8a65', 1.6) + line('M13 6 V40 M35 6 V40', '#e64a19', 5) + line('M2 32 H46', '#e64a19', 3.6) + water(43),
+  'city-lasvegas': line('M12 22 V45 M36 22 V45', '#90a4ae', 3) + fill('M4 22 L10 10 H38 L44 22 L38 34 H10 Z', '#1e88e5') + fill('M9 22 L13.5 13 H34.5 L39 22 L34.5 31 H13.5 Z', '#fff8e1') + line('M17 18 V26 H21 M25 18 L28 26 L31 18', '#e53935', 3) + fill('M24 0 L26 4.5 L31 5 L27 8 L28.5 12.5 L24 10 L19.5 12.5 L21 8 L17 5 L22 4.5 Z', '#ff5252', 'beat soft') + line('M9.5 13 h.1 M38.5 13 h.1 M7 22 h.1 M41 22 h.1 M10 31 h.1 M38 31 h.1', '#ffee58', 2.8, 'glow'),
+  'city-washington': line('M24 2 V7', '#eceff1', 2.8) + fill('M14 22 Q14 9 24 7 Q34 9 34 22 Z', '#fafafa') + line('M19 11 Q17 15 17 21 M24 9 V21 M29 11 Q31 15 31 21', '#cfd8dc', 1.8) + box(12, 21, 24, 6, '#eceff1') + fill('M14 32 L24 25 L34 32 Z', '#fafafa') + box(3, 31, 42, 11, '#eceff1') + line('M8 34 V41 M13 34 V41 M18 34 V41 M24 34 V41 M30 34 V41 M35 34 V41 M40 34 V41', '#90a4ae', 2.2) + ground(),
+  'city-seattle': line('M24 1 V7', '#eceff1', 2.6) + fill('M15 11 Q24 4 33 11 Z', '#ff7043') + fill('M8 13 H40 L33 19 H15 Z', '#fafafa') + line('M12 14 H36', '#4fc3f7', 2.4, 'glow') + line('M20 20 Q24 32 14 44 M28 20 Q24 32 34 44', '#cfd8dc', 3.4) + line('M24 20 V44', '#90a4ae', 3) + line('M19 35 H29', '#cfd8dc', 3) + ground(),
+  'city-rio': fill('M4 45 Q15 34 19 27 H29 Q33 34 44 45 Z', '#558b2f') + box(20, 25, 8, 4, '#90a4ae') + fill('M20 25 L21 15 L4 15.5 V11 L21 10 H27 L44 11 V15.5 L27 15 L28 25 Z', '#eceff1') + dot(24, 6, 3.6, '#eceff1') + line('M22.5 16 L22 23 M25.5 16 L26 23', '#b0bec5', 1.6) + water(45),
+  'city-mexico': fill('M3 43 V37 H8 V31 H13 V25 H18 V19 H30 V25 H35 V31 H40 V37 H45 V43 Z', '#d1aa6c') + line('M9 37 H39 M14 31 H34 M18 25 H30', '#a97f45', 1.8) + fill('M21 43 L22.5 19 H25.5 L27 43 Z', '#f5e6c8') + box(18, 11, 12, 8, '#e0c08a') + arches([22], 13, 4, 6, '#5d4037') + dot(39, 10, 5, '#ffca28', 'glow') + ground('#a1887f'),
+  'city-dubai': line('M16 3 V41', '#cfd8dc', 3) + fill('M17 5 Q40 14 37 41 H17 Z', '#4fc3f7') + line('M18 14 Q26 14 32 16 M18 21 Q28 21 35.5 23 M18 28 H37 M18 35 H37', '#e1f5fe', 2) + line('M12 12 H22', '#90a4ae', 2.6) + fill('M8 41 H42 L39 45 H11 Z', '#e0b680') + dot(8, 9, 3.6, '#ffca28', 'glow'),
+  'city-cairo': dot(38, 10, 5.4, '#ffca28', 'glow') + pyramid(34, 19, 46, 41, '#e0b04c', '#b9842b') + pyramid(18, 9, 35, 41, '#f0c766', '#c9973a') + line('M12 21 H18 M9 27 H20 M6 33 H21', '#c9973a', 1.6) + ground('#e0b680'),
+  'city-marrakesh': fill('M5 45 V12 L9 8 L13 12 L17 8 L21 12 L24 8 L27 12 L31 8 L35 12 L39 8 L43 12 V45 Z', '#d2693c') + fill('M14 45 V31 Q10 21 24 15 Q38 21 34 31 V45 Z', '#26a69a') + fill('M18 45 V32 Q15 25 24 20 Q33 25 30 32 V45 Z', '#4a2316') + line('M24 27 V31', '#ffca28', 2.2) + fill('M21 31 H27 L26 37 H22 Z', '#ffca28', 'glow') + line('M10 18 h.1 M38 18 h.1 M9 26 h.1 M39 26 h.1', '#ffcc80', 3.4),
+  'city-capetown': fill('M2 38 L10 19 L13 17 H35 L38 19 L46 38 Z', '#6d8a6a') + fill('M10 19 L13 17 H35 L38 19 L40 24 L34 22 L29 27 L23 22 L17 27 L12 23 Z', '#8d9e96') + move('drift', line('M11 14.5 H37 M17 10.5 H31', '#fafafa', 5)) + water(41, '#1e88e5') + water(45),
+  'city-jerusalem': line('M24 2 V6', '#ffca28', 2.4) + fill('M12 21 Q12 7 24 6 Q36 7 36 21 Z', '#ffca28') + line('M17 12 Q16 16 16 20 M24 8 V20', '#fff59d', 1.8, 'glow') + box(12, 21, 24, 6, '#1e88e5') + line('M15 24 H33', '#fafafa', 1.8) + fill('M4 28 H44 V44 H4 Z', '#42a5f5') + box(4, 36, 40, 8, '#eceff1') + arches([7, 14, 31, 38], 31, 4, 8, '#0d47a1') + arches([21], 32, 6, 12, '#5d4037'),
+  'city-mecca': fill('M7 14 L24 8 L41 14 V40 L24 46 L7 40 Z', '#212121') + line('M7 14 L24 8 L41 14 V40 L24 46 L7 40 Z', '#90a4ae', 2) + fill('M7 14 L24 8 L41 14 L24 20 Z', '#616161') + fill('M7 19 L24 25 L41 19 V24 L24 30 L7 24 Z', '#ffca28') + fill('M29 34 L35 32 V42 L29 44 Z', '#f9a825') + line('M10 22.5 L21 26.5 M27 26.5 L38 22.5', '#8d6200', 1.4),
+  'city-agra': line('M5 13 V41 M43 13 V41', '#eceff1', 3.4) + line('M5 9 h.1 M43 9 h.1', '#eceff1', 5) + fill('M24 4 Q26 8 31 11 Q36 16 31 22 H17 Q12 16 17 11 Q22 8 24 4 Z', '#fafafa') + line('M24 1 V5', '#ffca28', 2) + box(11, 22, 26, 19, '#fafafa') + fill('M20 41 V32 Q20 28 24 26 Q28 28 28 32 V41 Z', '#90a4ae') + arches([13.5, 31], 26, 3.5, 5, '#b0bec5') + arches([13.5, 31], 34, 3.5, 6, '#b0bec5') + line('M3 43 H45', '#e0b680', 3.4),
+  'city-beijing': dot(24, 3.5, 2, '#ffca28') + box(17, 13, 14, 5, '#c62828') + box(14, 23, 20, 5, '#c62828') + box(11, 33, 26, 7, '#c62828') + roof(4, 10, 9) + roof(14, 14, 8) + roof(24, 18, 8) + line('M15 36 V39 M21 36 V39 M27 36 V39 M33 36 V39', '#ffca28', 2) + line('M7 42 H41 M4 45 H44', '#eceff1', 2.6),
+  'city-shanghai': line('M24 1 V10 M24 14 V30', '#cfd8dc', 3.4) + line('M20 34 L14 45 M28 34 L34 45 M24 34 V45', '#90a4ae', 3.4) + dot(24, 12, 4, '#ec407a') + dot(24, 31, 7.4, '#ec407a') + line('M17 31 H31 M20.5 12 H27.5', '#f8bbd0', 2, 'glow') + box(5, 24, 7, 21, '#546e7a') + box(37, 18, 7, 27, '#546e7a') + line('M8.5 28 V40 M40.5 22 V40', '#fff59d', 1.8, 'glow'),
+  'city-kualalumpur': tower(6, '#90a4ae') + tower(30, '#90a4ae') + line('M18 27 H30', '#ffca28', 3.4) + line('M24 28 L18 35 M24 28 L30 35', '#cfd8dc', 2),
+  'city-singapore': fill('M7 14 H13 L15 38 H6 Z M21 14 H27 L28.5 38 H19.5 Z M35 14 H41 L42 38 H33 Z', '#cfd8dc') + line('M8 20 H13 M8 26 H13 M8 32 H13 M22 20 H26 M22 26 H26 M22 32 H26 M36 20 H40 M36 26 H40 M36 32 H40', '#4fc3f7', 2.2, 'glow') + fill('M2 9 Q24 14 46 7 Q46 13 41 15 H6 Q3 14 2 9 Z', '#fafafa') + line('M12 8 V6 M20 9 V7 M28 9 V7', '#66bb6a', 4) + water(43),
+  'city-sydney': fill('M3 34 Q7 20 17 18 Q12 26 15 34 Z M12 34 Q14 14 29 8 Q22 20 26 34 Z M25 34 Q26 20 38 14 Q33 24 36 34 Z M36 34 Q37 26 45 22 Q42 28 43 34 Z', '#fafafa') + line('M16 33 Q17 21 25 13 M28 33 Q29 24 35 18', '#cfd8dc', 1.8) + box(2, 33, 44, 5, '#c99a5b') + water(43),
+  'city-tokyo': fill('M2 45 L15 24 H22 L38 45 Z', '#5c7fa3') + fill('M15 24 H22 L27 31 L23 29.5 L19 33 L15 29.5 L10.5 32 Z', '#fafafa') + line('M33 2 V10', '#fafafa', 2.6) + fill('M31 9 H35 L37 22 L44 45 H38 Q36 37 33 37 Q30 37 28 45 H22 L29 22 Z', '#f4511e') + line('M29.5 20 H36.5 M26.5 31 H39.5', '#fafafa', 2.6),
+  'city-kyoto': line('M13 16 L11 44 M35 16 L37 44', '#e53935', 5) + line('M9 22 H39', '#e53935', 4) + fill('M2 7 Q24 13 46 7 L44 15 Q24 18 4 15 Z', '#c62828') + fill('M1 4 Q24 11 47 4 L46 8 Q24 14 2 8 Z', '#37474f') + box(21, 14, 6, 9, '#ffca28') + line('M7 44 H15 M33 44 H41', '#546e7a', 3.4) + move('drift', line('M21 32 h.1 M29 28 h.1 M25 39 h.1', '#f8bbd0', 3.6)),
+  'city-bangkok': fill('M24 1 Q25 14 30 20 Q36 24 37 33 H11 Q12 24 18 20 Q23 14 24 1 Z', '#ffca28') + line('M17 22 H31 M14 27 H34', '#f9a825', 2) + fill('M8 33 H40 L43 39 H5 Z', '#c62828') + box(6, 38, 36, 7, '#fafafa') + arches([21], 36, 6, 9, '#5d4037') + line('M7 32 Q6 25 9 22 M41 32 Q42 25 39 22', '#ffca28', 2.8, 'glow'),
+};
+
+return { default: main };
+})();
 modules['src/icons/flags.js'] = (() => {
 /* Country flags on a pole, "flag-" + ISO code. Coats of arms are left out or simplified, 34 x 24 units are enough for the colours only. */
 const X = 11, Y = 7, W = 34, H = 24;
@@ -813,9 +937,12 @@ const { default: play } = modules['src/icons/play.js'];
 const { default: seasons } = modules['src/icons/seasons.js'];
 const { default: chores } = modules['src/icons/chores.js'];
 const { default: special } = modules['src/icons/special.js'];
+const { default: holidays2 } = modules['src/icons/holidays2.js'];
+const { default: cities } = modules['src/icons/cities.js'];
+const { default: cities2 } = modules['src/icons/cities2.js'];
 const { default: flags } = modules['src/icons/flags.js'];
 
-const GROUPS = { basics, sport, travel, home, fun, life, holidays, animals, food, everyday, vehicles, sport2, house, office, body, play, seasons, chores, special, flags };
+const GROUPS = { basics, sport, travel, home, fun, life, holidays, animals, food, everyday, vehicles, sport2, house, office, body, play, seasons, chores, special, holidays2, cities, cities2, flags };
 const ICONS = Object.freeze(Object.assign({}, ...Object.values(GROUPS)));
 
 return { GROUPS, ICONS };
@@ -895,6 +1022,7 @@ modules['src/words/de.js'] = (() => {
    strong beats normal beats weak; inside a level the longest word wins. */
 const main = {
   strong: `
+lotus: buddhas geburtstag
 cake: geburtstag*, *geburtstag, geb, gebfeier*, gebparty*, geb party, 20ger, 20ga, 30ger, 30ga, 40ger, 40ga, 50ger, 50ga, 60ger, 60ga, 70ger, 70ga, 80ger, 80ga, 90ger, 90ga, 18er, 20er, 30er, 40er, 50er, 60er, 70er, 80er, 90er, 100er, 18ter, 30ter, 40ter, 50ter, 60ter
 candle: beerdigung*, begräbnis*, todestag*, trauerfeier*, verabschiedung, bestattung*, urnenbeisetzung, allerheiligen, allerseelen, gedenk*
 ring: hochzeit, hochzeitsfeier, polterabend, verlobung*, trauung, standesamt*, heirat*, eheringe
@@ -1072,13 +1200,13 @@ sailboat: segeln, segel*, segelkurs*, bootsfahrt*, boot, bootsschein, regatta
 canoe: kanu*, kajak*, rudern, rafting*, ruderboot, paddeln
 map: schnitzeljagd*, schatzsuche*, landkarte*, stadtplan, route planen, wanderkarte
 compass: orientierungslauf, kompass, geocaching*
-signpost: wegweiser, weggabelung, städtetrip*, stadtrundgang
+signpost: wegweiser, weggabelung, stadtrundgang
 lighthouse: leuchtturm*, nordsee*, ostsee*
 castle: burg, burgbesichtigung, schloss*, ritterfest*, burgfest, festung
 city: stadt, stadtführung*, städtereise*, stadtbummel, innenstadt
 factory: fabrik*, werksbesichtigung, betriebsbesichtigung, werksführung
-island: insel*, karibik, malediven, kanaren, mallorca
-volcano: vulkan*, teneriffa, lanzarote
+island: insel*, karibik, kanaren, mallorca
+volcano: vulkan*, lanzarote
 trafficlight: ampel*, fahrschule*, fahrstunde*, verkehrserziehung, fahrprüfung*, führerschein*, theorieprüfung
 roadworks: straßensperre*, umleitung, bauarbeiten, straßenbau
 parking: parkplatz*, parken, parkhaus, parkschein, parkpickerl
@@ -1232,7 +1360,7 @@ magic: zauber*, zaubershow, zauberer
 clown: clown*, kasperl*, kasperletheater, puppentheater
 circus: zirkus*, circus*
 film: kino*, film*, kinoabend, openairkino, premiere kino
-ferriswheel: riesenrad*, jahrmarkt*, kirmes*, kirtag*, prater*, volksfest*, rummel, messepark
+ferriswheel: riesenrad*, kirmes*, kirtag*, prater*, volksfest*, rummel, messepark
 rollercoaster: freizeitpark*, achterbahn*, europapark*, europa park, disneyland, vergnügungspark, funworld, skyline park, erlebnispark
 carousel: karussell*, ringelspiel
 playground: spielplatz*, indoorspielplatz
@@ -1324,8 +1452,8 @@ winter: weihnachtsferien, winterferien*, schneemann*, winterfest*, wintereinbruc
 snowflake: schnee, schneefall*, frost, erster schnee, schnee*, eiszeit
 snowshovel: schneeschaufeln, schneeräum*, schnee schaufeln, winterdienst*, schneeschippen
 leaf: herbst*, herbstferien, herbstbeginn, laub*, laub rechen
-flower: pfingst*, frühling*, garten*, blumen*, blumenmarkt, frühjahr*, floristin, florist*, osterglocken
-sunflower: sonnenblume*, erntedank*, erntedankfest
+flower: pfingstferien, frühling*, garten*, blumen*, blumenmarkt, frühjahr*, floristin, florist*, osterglocken
+sunflower: sonnenblume*
 tulip: tulpe*, frühlingsbeginn, frühlingsanfang, frühlingsfest
 rose: rose, rosen, blumenstrauß, rosen*
 acorn: eichel*, kastanien*, kastanien sammeln, nüsse*, wald, waldtag*, waldkindergarten, waldspielgruppe
@@ -1355,7 +1483,7 @@ snowglobe: schneekugel*, winterzauber*, winterwunderland
 ornament: christbaum schmücken, baum schmücken, weihnachtsdeko*, christbaumkugeln, christbaumschmuck
 dove: frieden*, pfingstsonntag, heiliger geist
 angel: engel, engel*, krippenspiel*, christkind*, schutzengel*
-egg: osterferien, oster*, karfreitag, gründonnerstag, ostermontag, ostersonntag, karsamstag, eier*
+egg: osterferien, oster*, gründonnerstag, ostermontag, ostersonntag, karsamstag, eier*
 easterbasket: osterkorb*, osternest*, ostereiersuche*, eiersuche*, speisenweihe
 lantern: laternen*, martinsfest*, laternenfest*, st martin, martinstag, laternenumzug*, sankt martin
 pumpkin: halloween*, kürbis*
@@ -1365,51 +1493,51 @@ bat: fledermaus*, fledermäuse, vampir*, batman*
 mask: fasching*, karneval*, fasnacht*, fastnacht*, narren*, kostüm*, maskenball*, faschingsumzug, verkleiden, rosenmontag, faschingsdienstag, guggenmusik, fasnat*
 firework: silvester*, neujahr*, feuerwerk*, jahreswechsel
 crown: heilige drei könige, dreikönig*, hl drei könige, königs*, sternsinger*, könige
-flag: nationalfeiertag*, staatsfeiertag, tag der arbeit, landesfeiertag, unabhängigkeitstag, erster mai, 1 mai, maibaum*
+flag: nationalfeiertag*, staatsfeiertag, tag der arbeit, landesfeiertag, unabhängigkeitstag, erster mai, 1 mai
 clover: glücks*, st patrick s day, st patricks day, lotto*, tombola*, kleeblatt, lotterie
-turkey: thanksgiving*, truthahn*, martinigansl*, martinigans*, gansl*, gans, ganslessen
+turkey: thanksgiving*, truthahn*, martinigans*, gansl*
 menorah: chanukka*, hanukkah
 crescent: ramadan*, zuckerfest*, opferfest*, eid, bayram, fastenbrechen
 party: party*, *party, feier, *feier, fest, *fest, fescht, *fescht, geburtstagsparty, fete, *ball, ball, *hock fest
-flag-at: österreich*, wien, salzburg, tirol, graz, linz, innsbruck, kärnten, steiermark
-flag-de: deutschland*, berlin, münchen, hamburg, köln, tag der deutschen einheit, bayern
-flag-ch: schweiz*, zürich, basel, bern, st gallen, luzern, bundesfeier
-flag-it: italien*, rom, venedig, südtirol, gardasee, toskana, mailand, sizilien, sardinien, jesolo, florenz
-flag-fr: frankreich*, paris, elsass, nizza, korsika, bretagne
-flag-es: spanien*, barcelona, madrid, valencia, andalusien, ibiza
-flag-pt: portugal*, lissabon, madeira, algarve, porto
-flag-nl: niederlande*, holland*, amsterdam, rotterdam
-flag-be: belgien*, brüssel, antwerpen
+flag-at: österreich*, tirol, linz, kärnten, steiermark
+flag-de: deutschland*, tag der deutschen einheit, bayern
+flag-ch: schweiz*, zürich, basel, bern, st gallen, bundesfeier
+flag-it: italien*, südtirol, gardasee, toskana, sizilien, sardinien, jesolo
+flag-fr: frankreich*, elsass, nizza, korsika, bretagne
+flag-es: spanien*, madrid, valencia, andalusien, ibiza
+flag-pt: portugal*, madeira, algarve, porto
+flag-nl: niederlande*, holland*, rotterdam
+flag-be: belgien*, antwerpen
 flag-lu: luxemburg*
 flag-ie: irland*, dublin
-flag-gb: england*, london, großbritannien, vereinigtes königreich
+flag-gb: england*, großbritannien, vereinigtes königreich
 flag-sct: schottland*, edinburgh
-flag-dk: dänemark*, kopenhagen
+flag-dk: dänemark*
 flag-se: schweden*, stockholm, midsommar
 flag-no: norwegen*, oslo, nordkap
 flag-fi: finnland*, helsinki, lappland
-flag-is: island, islandreise, reykjavik
+flag-is: island, islandreise
 flag-ee: estland*, tallinn
 flag-lv: lettland*, riga
 flag-lt: litauen*, vilnius
 flag-pl: polen, warschau, krakau, danzig
-flag-cz: tschechien*, prag, brünn
-flag-hu: ungarn*, budapest, plattensee
+flag-cz: tschechien*, brünn
+flag-hu: ungarn*, plattensee
 flag-ro: rumänien*, bukarest
 flag-bg: bulgarien*, sofia reise, goldstrand
-flag-gr: griechenland*, athen, kreta, korfu, rhodos, santorin
+flag-gr: griechenland*, kreta, korfu, rhodos
 flag-hr: kroatien*, zagreb, istrien, split, dubrovnik
 flag-ua: ukraine*, kiew
-flag-tr: türkei*, istanbul, antalya
+flag-tr: türkei*, antalya
 flag-eu: europatag*, europawahl*, eu wahl, europa
-flag-us: usa, amerika*, new york, kalifornien, florida, las vegas, los angeles
-flag-ca: kanada*, toronto, vancouver
-flag-br: brasilien*, rio de janeiro
+flag-us: usa, amerika*, kalifornien, florida, los angeles
+flag-ca: kanada*, toronto
+flag-br: brasilien*
 flag-ar: argentinien*, buenos aires
-flag-jp: japan, japanreise, tokio, tokyo
-flag-cn: china, chinareise, peking, shanghai
-flag-in: indien*, holi
-flag-th: thailand*, bangkok, phuket
+flag-jp: japan, japanreise
+flag-cn: china, chinareise
+flag-in: indien*
+flag-th: thailand*, phuket
 flag-jm: jamaika*, reggae*
 raisedbed: hochbeet*, gemüsebeet*, beet anlegen, beete*
 weeds: unkraut*, jäten, unkraut jäten, löwenzahn*
@@ -1477,6 +1605,107 @@ ring: juwelier*, goldschmied*
 ballot: volksbegehren*
 cleaning: ausmisten, keller ausmisten, entrümpel*
 presentation: infoabend*, informationsabend*
+palmsunday: palmsonntag*, palmbuschen*, palmkätzchen, palmweihe
+goodfriday: karfreitag*, kreuzweg*
+corpuschristi: fronleichnam*
+maypole: maibaum*
+womensday: weltfrauentag*, frauentag*, internationaler frauentag
+aprilfools: aprilscherz*, 1 april, erster april
+poppy: volkstrauertag*, heldengedenktag
+candle: totensonntag*, ewigkeitssonntag
+harvest: erntedank*, erntefest*
+lucia: luciafest*, lucia, luzia, luciatag
+barbara: barbaratag*, barbarazweig*
+goose: martinigansl*, martinsgans*, ganslessen, gansessen, gans, gänse*, martini
+starofdavid: pessach*, purim*, rosch ha schana, rosch haschana, jom kippur, sukkot, laubhüttenfest, schawuot, sabbat, schabbat, bar mizwa, bat mizwa
+lotus: vesakh*, vesak*, buddha*
+diya: diwali*, lichterfest
+colorpowder: holi, holi fest
+redlantern: chinesisches neujahr, chinesisches neujahrsfest, mondneujahr, frühlingsfest china
+kinara: kwanzaa
+dove: pfingst*
+church: buß und bettag*, bettag, eidgenössischer bettag, reformationstag*, mariä geburt, mariä lichtmess, lichtmess, josefitag, josefstag, josefi, weißer sonntag, herz jesu*, christkönig*, patrozinium*, leopolditag, leopoldi, rupertitag, epiphanie, namenstag*
+crescent: aschura*, mevlid*, mawlid*, lailat al qadr
+tulip: nouruz*, newroz*, nowruz*
+mask: schmutziger donnerstag, gumpiger donnerstag, weiberfastnacht*, altweiber*, unsinniger donnerstag
+fire: johannistag*, johannisnacht, sechseläuten
+firetruck: florianitag*, floriani
+deer: hubertustag*, hubertusmesse
+target: knabenschiessen
+ferriswheel: kirchweih*, chilbi*, kerwe, kerb, jahrmarkt*
+playground: kindertag*, weltkindertag*, tag des kindes
+globe: tag der umwelt, umwelttag*, earth day
+flag: tag der fahne, bundesfeiertag, landesfeiertag*
+champagne: berchtoldstag, bärzelistag
+snowflake: eisheilige*
+rain: siebenschläfer*
+shopping: cyber monday, singles day
+flag-ch: näfelser fahrt, genfersee, lausanne, winterthur
+flag-us: juneteenth, martin luther king day, presidents day, chicago, miami, boston, hawaii, orlando
+flag-de: frankfurt, stuttgart, leipzig, dresden, nürnberg, heidelberg, bremen, düsseldorf, hannover, freiburg, augsburg, regensburg, rothenburg, ulm, trier, lübeck, rostock
+flag-at: klagenfurt, villach, wörthersee
+flag-fr: marseille, straßburg, lyon, bordeaux, colmar, cannes
+flag-it: verona, neapel, turin, bologna, triest, meran, bozen, siena, rimini, lignano, bibione, comer see, amalfi, capri
+flag-es: sevilla, granada, malaga, gran canaria
+flag-gb: liverpool, manchester, oxford, cambridge
+flag-be: brügge, gent
+castle: neuschwanstein, schönbrunn, versailles
+city: städtetrip*, städteurlaub, bratislava, pressburg, ljubljana, laibach, belgrad, sarajevo, sofia, abu dhabi, hongkong, seoul, mumbai, delhi, vaduz, monaco, tel aviv, johannesburg, melbourne, vancouver, montreal, taipeh, hanoi
+city-paris: paris, eiffelturm, louvre
+city-london: london, big ben
+city-rome: rom, kolosseum, vatikan
+city-pisa: pisa, schiefer turm
+city-venice: venedig, gondelfahrt venedig, gondola
+city-florence: florenz
+city-milan: mailand
+city-berlin: berlin, brandenburger tor
+city-munich: münchen
+city-cologne: köln, kölner dom
+city-hamburg: hamburg, elbphilharmonie, reeperbahn
+city-vienna: wien, stephansdom
+city-salzburg: salzburg
+city-graz: graz
+city-innsbruck: innsbruck, goldenes dachl
+city-hallstatt: hallstatt
+city-lucerne: luzern
+city-zermatt: zermatt, matterhorn
+city-geneva: genf
+city-amsterdam: amsterdam
+city-brussels: brüssel, atomium
+city-copenhagen: kopenhagen
+city-reykjavik: reykjavik
+city-lisbon: lissabon
+city-barcelona: barcelona, sagrada familia
+city-prague: prag, karlsbrücke
+city-budapest: budapest
+city-athens: athen, akropolis
+city-santorini: santorin, santorini, mykonos
+city-istanbul: istanbul
+city-moscow: moskau, st petersburg
+city-newyork: new york, nyc, manhattan, freiheitsstatue
+city-sanfrancisco: san francisco, golden gate
+city-lasvegas: las vegas
+city-washington: washington
+city-seattle: seattle
+city-rio: rio de janeiro, rio
+city-mexico: mexiko*, mexico city, chichen itza, cancun
+city-dubai: dubai
+city-cairo: kairo, ägypten*, pyramiden, hurghada, luxor
+city-marrakesh: marrakesch, marokko*
+city-capetown: kapstadt, südafrika*
+city-jerusalem: jerusalem
+city-mecca: mekka, hadsch, umrah
+city-agra: agra, taj mahal
+city-beijing: peking
+city-shanghai: shanghai
+city-kualalumpur: kuala lumpur, malaysia*
+city-singapore: singapur
+city-sydney: sydney, australien*, neuseeland*
+city-tokyo: tokio, tokyo
+city-kyoto: kyoto, osaka
+city-bangkok: bangkok
+island: bali, malediven, malta, zypern, mauritius
+volcano: teneriffa
 `,
   weak: `
 update: update
@@ -1513,8 +1742,9 @@ modules['src/words/en.js'] = (() => {
 /* English words. Same format as de.js: "word" = whole word, "word*" = beginning, "*word" = end, "*word*" = anywhere. */
 const main = {
   strong: `
+lotus: buddha s birthday
 cake: birthday*, bday, b day
-candle: funeral*, memorial service, wake, cremation, day of the dead, all souls day, remembrance*
+candle: funeral*, memorial service, wake, cremation, day of the dead, all souls day
 ring: wedding, wedding reception, engagement party, bachelor party, stag do, marriage*
 anniversary: anniversary*, wedding anniversary, jubilee
 baby: baby shower*, due date, childbirth, gender reveal
@@ -1670,7 +1900,7 @@ passport: passport*, visa, visa appointment
 motorbike: motorbike*, motorcycle*, moped*
 charger: charging station, electric car, ev charging, wallbox*
 tire: tire*, tyre*, winter tires, winter tyres
-globe: earth day, world trip, globe*, environment day
+globe: world trip, globe*
 suitcase: packing, pack bags, suitcase*, luggage*
 tram: tram*, streetcar*
 subway: subway*, underground, metro
@@ -1678,7 +1908,7 @@ taxi: taxi*, cab, uber
 ambulance: ambulance*, paramedic*, red cross
 police: police*
 firetruck: fire department, fire brigade, firefighter*, fire truck, fire engine
-tractor: tractor*, harvest*, agricultur*
+tractor: tractor*, agricultur*
 excavator: excavator*, digger*, excavation
 crane: construction site, crane, topping out ceremony, construction*
 helicopter: helicopter*
@@ -1695,7 +1925,7 @@ lighthouse: lighthouse*
 castle: castle*, palace*, renaissance fair*, medieval*
 city: city*, city trip, city break, sightseeing*, downtown
 factory: factory*, plant tour
-island: island*, caribbean, hawaii*, maldives
+island: island*, caribbean, hawaii*
 volcano: volcano*
 trafficlight: driving lesson*, driving test*, driver s license, driving licence, driving school, dmv
 roadworks: roadworks, road works, road closed, road closure, detour
@@ -1930,7 +2160,7 @@ scales: lawyer*, court*, attorney*, solicitor*, notary*, jury duty, legal*, divo
 testament: last will*, inheritance*, probate*, write will, estate planning
 document: document*, form*, city hall, town hall, registration*, sign up, application deadline
 privacy: privacy*, gdpr*, password*, cyber security
-shield: security*, military*, army*, veterans day
+shield: security*, military*, army*
 viewing: house viewing*, flat viewing*, viewing*, apartment*, real estate*, realtor*, estate agent*
 sportshall: sports hall, gymnasium, pe class, indoor practice
 heart: valentine*, date, date night*, romantic*
@@ -1942,7 +2172,7 @@ winter: winter*, snowman, first day of winter
 snowflake: snow, snow*, frost, frosty
 snowshovel: shovel snow, snow removal, clear snow, snow shovel*
 leaf: autumn*, fall break, rake leaves, first day of fall
-flower: flower*, florist*, garden*, gardening, may day
+flower: flower*, florist*, garden*, gardening
 sunflower: sunflower*, harvest festival
 tulip: tulip*, spring break, first day of spring, springtime
 rose: rose, roses, bouquet*
@@ -1975,59 +2205,59 @@ dove: peace*, pentecost*, whit monday, dove, doves
 angel: angel*, nativity play, nativity*
 egg: easter*, good friday, egg*, maundy thursday
 easterbasket: easter basket*, egg hunt*, easter egg hunt
-lantern: lantern*, chinese new year, lunar new year, st martin s day, mid autumn festival
+lantern: lantern*, st martin s day
 pumpkin: halloween*, pumpkin*, trick or treat*
 ghost: ghost*, haunted*
 witch: witch*, walpurgis*
 bat: bats, bat night, vampire*, batman*
 mask: carnival*, mardi gras, costume*, masquerade*, fancy dress
 firework: new year*, new years eve, new year s eve, fireworks*, fourth of july, 4th of july, diwali
-crown: epiphany*, three kings*, coronation*, king s day, kings day
-flag: national day*, independence day, labor day, labour day, memorial day, flag day
+crown: epiphany*, three kings*, coronation*
+flag: national day*, independence day, labor day, labour day, flag day
 clover: st patrick*, lottery*, raffle*, lucky*
 turkey: thanksgiving*, turkey dinner, friendsgiving
 menorah: hanukkah*, chanukah*, menorah
 crescent: ramadan*, eid*, iftar*
 party: party*, *party, celebration*, celebrate, ball, farewell*, gala*
-flag-at: austria*, vienna, salzburg, innsbruck
-flag-de: germany*, berlin, munich, hamburg, cologne
-flag-ch: switzerland*, zurich, geneva, basel, bern
-flag-it: italy*, rome, venice, milan, tuscany, sicily, sardinia
-flag-fr: france*, paris, provence, bastille day
-flag-es: spain*, barcelona, madrid, ibiza
-flag-pt: portugal*, lisbon, porto, algarve
-flag-nl: netherlands*, holland*, amsterdam
-flag-be: belgium*, brussels
+flag-at: austria*
+flag-de: germany*
+flag-ch: switzerland*, zurich, basel, bern
+flag-it: italy*, tuscany, sicily, sardinia
+flag-fr: france*, provence, bastille day
+flag-es: spain*, madrid, ibiza
+flag-pt: portugal*, porto, algarve
+flag-nl: netherlands*, holland*
+flag-be: belgium*
 flag-lu: luxembourg*
 flag-ie: ireland*, dublin
-flag-gb: england*, london*, united kingdom, great britain, uk trip, uk
+flag-gb: england*, united kingdom, great britain, uk trip, uk
 flag-sct: scotland*, edinburgh, glasgow, burns night
-flag-dk: denmark*, copenhagen
+flag-dk: denmark*
 flag-se: sweden*, stockholm, midsummer
 flag-no: norway*, oslo
 flag-fi: finland*, helsinki, lapland
-flag-is: iceland*, reykjavik
+flag-is: iceland*
 flag-ee: estonia*, tallinn
 flag-lv: latvia*, riga
 flag-lt: lithuania*, vilnius
 flag-pl: poland*, warsaw, krakow
-flag-cz: czech*, prague
-flag-hu: hungary*, budapest
+flag-cz: czech*
+flag-hu: hungary*
 flag-ro: romania*, bucharest
 flag-bg: bulgaria*, sofia trip
-flag-gr: greece*, athens, crete, corfu, santorini
+flag-gr: greece*, crete, corfu
 flag-hr: croatia*, zagreb, dubrovnik
 flag-ua: ukraine*, kyiv
-flag-tr: turkey trip, istanbul, antalya, türkiye
+flag-tr: turkey trip, antalya, türkiye
 flag-eu: europe*, european union, europe day
-flag-us: usa, new york, america*, california, florida, las vegas, los angeles, united states
-flag-ca: canada*, toronto, vancouver
-flag-br: brazil*, rio de janeiro
+flag-us: usa, new york, america*, california, florida, los angeles, united states
+flag-ca: canada*, toronto
+flag-br: brazil*
 flag-ar: argentina*, buenos aires
-flag-jp: japan*, tokyo, kyoto
-flag-cn: china, china trip, beijing, shanghai
-flag-in: india, india trip, holi
-flag-th: thailand*, bangkok, phuket
+flag-jp: japan*
+flag-cn: china, china trip
+flag-in: india, india trip
+flag-th: thailand*, phuket
 flag-jm: jamaica*, reggae*
 raisedbed: raised bed*, vegetable bed*, garden bed*
 weeds: weeding, weeds, pull weeds
@@ -2090,6 +2320,97 @@ grandma: senior citizens*, seniors
 ring: jeweler*, jeweller*
 cleaning: declutter*, clear out*
 presentation: info evening*, information evening*
+palmsunday: palm sunday
+goodfriday: good friday*, stations of the cross
+corpuschristi: corpus christi
+maypole: maypole*, may day
+womensday: women s day, womens day, international women s day
+aprilfools: april fool*, april 1st, 1st of april
+poppy: remembrance*, veterans day, memorial day, armistice day, anzac day, poppy day
+candle: all saints day, all saints
+harvest: harvest festival*, harvest*
+lucia: st lucia*, saint lucy*, lucia day
+goose: goose*, geese
+starofdavid: passover*, purim, rosh hashanah, yom kippur, sukkot, shavuot, shabbat, seder, bar mitzvah*, bat mitzvah*
+lotus: vesak*, buddha*
+diya: diwali*, deepavali*
+colorpowder: holi, holi festival
+redlantern: chinese new year, lunar new year, mid autumn festival
+kinara: kwanzaa
+crown: king s day, kings day, three kings
+church: candlemas*, reformation day, all souls
+crescent: ashura*, mawlid*, laylat al qadr
+tulip: nowruz*
+fasting: lent
+fire: st john s eve
+playground: children s day
+globe: earth day, environment day
+shopping: cyber monday, singles day
+robot: star wars day, may the 4th
+flag-us: juneteenth, martin luther king*, mlk day, presidents day, columbus day, chicago, miami, boston, hawaii, orlando
+flag-gb: liverpool, manchester, oxford, cambridge
+flag-de: frankfurt, dresden, stuttgart, nuremberg, heidelberg
+flag-it: verona, naples, turin, bologna, amalfi
+flag-fr: marseille, strasbourg, lyon, bordeaux
+flag-es: seville, granada, malaga
+flag-be: bruges, ghent
+castle: neuschwanstein, versailles
+city: city trip*, city break*, bratislava, ljubljana, belgrade, sarajevo, sofia, abu dhabi, hong kong, seoul, mumbai, delhi, vaduz, monaco, tel aviv, melbourne, vancouver, montreal
+city-paris: paris, eiffel tower
+city-london: london*, big ben
+city-rome: rome, colosseum, vatican
+city-pisa: pisa, leaning tower
+city-venice: venice
+city-florence: florence
+city-milan: milan
+city-berlin: berlin
+city-munich: munich
+city-cologne: cologne
+city-hamburg: hamburg
+city-vienna: vienna
+city-salzburg: salzburg
+city-graz: graz
+city-innsbruck: innsbruck
+city-hallstatt: hallstatt
+city-lucerne: lucerne
+city-zermatt: zermatt, matterhorn
+city-geneva: geneva
+city-amsterdam: amsterdam
+city-brussels: brussels
+city-copenhagen: copenhagen
+city-reykjavik: reykjavik
+city-lisbon: lisbon
+city-barcelona: barcelona
+city-prague: prague
+city-budapest: budapest
+city-athens: athens, acropolis
+city-santorini: santorini, mykonos
+city-istanbul: istanbul
+city-moscow: moscow, st petersburg
+city-newyork: new york*, nyc, manhattan, statue of liberty
+city-sanfrancisco: san francisco, golden gate
+city-lasvegas: las vegas, vegas
+city-washington: washington
+city-seattle: seattle
+city-rio: rio de janeiro, rio
+city-mexico: mexico*, cancun
+city-dubai: dubai
+city-cairo: cairo, egypt*, pyramids
+city-marrakesh: marrakesh, marrakech, morocco*
+city-capetown: cape town, south africa*
+city-jerusalem: jerusalem
+city-mecca: mecca, hajj, umrah
+city-agra: agra, taj mahal
+city-beijing: beijing, great wall
+city-shanghai: shanghai
+city-kualalumpur: kuala lumpur, malaysia*
+city-singapore: singapore
+city-sydney: sydney, australia*, new zealand*
+city-tokyo: tokyo
+city-kyoto: kyoto, osaka
+city-bangkok: bangkok
+island: bali, maldives, malta, cyprus, mauritius
+barbara: st barbara*, saint barbara*
 `,
   weak: `
 update: update
@@ -2105,7 +2426,7 @@ gear: work, shift, job, on call, working
 trip: trip, trips
 palm: vacation*, holiday, holidays, travel*, pto, annual leave
 doctor: check, follow up
-church: church*, mass, sunday service, ascension day, corpus christi, pilgrimage*, worship, bible study
+church: church*, mass, sunday service, ascension day, pilgrimage*, worship, bible study
 shopping: buy, pick up, collect
 calendar: appointment, event, calendar, save the date
 baby: baby, babies
@@ -2133,6 +2454,7 @@ const main = {
   sun: '☀🌞', rain: '🌧', snowflake: '❄', winter: '⛄☃', rainbow: '🌈', moon: '🌙🌕', thunderstorm: '⛈', flower: '🌸🌼💐', tulip: '🌷', rose: '🌹', sunflower: '🌻', leaf: '🍂🍁', clover: '🍀',
   church: '⛪', rocket: '🚀', fire: '🔥', umbrella: '☔☂', police: '🚓', firetruck: '🚒', ambulance: '🚑', ballot: '🗳', scales: '⚖', idea: '💡', clock: '⏰',
   gravestone: '🪦', fuel: '⛽', mosque: '🕌', kebab: '🥙', krampus: '👹', wrestling: '🤼', invoice: '🧾', blasting: '🧨💣',
+  'city-newyork': '🗽', 'city-tokyo': '🗼', 'city-sanfrancisco': '🌉', 'city-mecca': '🕋', 'city-kyoto': '⛩', starofdavid: '✡🕍', lotus: '🪷', diya: '🪔', redlantern: '🏮', goose: '🪿',
 };
 
 return { default: main };
@@ -2206,6 +2528,14 @@ const byRules = (title, text, rules) => {
   return best(text, terms);
 };
 
+/* "City trip to Rome": the place says more than the word for travelling, and a city more than its country. */
+const TRAVEL = new Set(['city', 'palm', 'trip', 'signpost', 'suitcase']);
+const morePrecise = (icon, text, terms) => {
+  const place = prefix => best(text, terms.filter(t => t.icon.startsWith(prefix)));
+  if (TRAVEL.has(icon)) return place('city-') ?? place('flag-') ?? icon;
+  return icon?.startsWith('flag-') ? place('city-') ?? icon : icon;
+};
+
 /** Name of the icon that fits the title, or fallback. Own rules come first, then emoji, then the word lists. */
 function matchIcon(title, { languages = ['de', 'en'], rules, fallback = 'calendar' } = {}) {
   const raw = String(title ?? ''), text = normalize(raw);
@@ -2215,7 +2545,8 @@ function matchIcon(title, { languages = ['de', 'en'], rules, fallback = 'calenda
   const emoji = byEmoji(raw);
   if (emoji) return emoji;
   for (let level = 0; level < LEVELS.length; level++) {
-    const icon = best(text, lists.flatMap(list => list[level]));
+    const terms = lists.flatMap(list => list[level]);
+    const icon = morePrecise(best(text, terms), text, terms);
     if (icon) return icon;
   }
   return fallback;

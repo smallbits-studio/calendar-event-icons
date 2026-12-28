@@ -17,7 +17,10 @@ import play from './play.js';
 import seasons from './seasons.js';
 import chores from './chores.js';
 import special from './special.js';
+import holidays2 from './holidays2.js';
+import cities from './cities.js';
+import cities2 from './cities2.js';
 import flags from './flags.js';
 
-export const GROUPS = { basics, sport, travel, home, fun, life, holidays, animals, food, everyday, vehicles, sport2, house, office, body, play, seasons, chores, special, flags };
+export const GROUPS = { basics, sport, travel, home, fun, life, holidays, animals, food, everyday, vehicles, sport2, house, office, body, play, seasons, chores, special, holidays2, cities, cities2, flags };
 export const ICONS = Object.freeze(Object.assign({}, ...Object.values(GROUPS)));

@@ -1,8 +1,9 @@
 /* English words. Same format as de.js: "word" = whole word, "word*" = beginning, "*word" = end, "*word*" = anywhere. */
 export default {
   strong: `
+lotus: buddha s birthday
 cake: birthday*, bday, b day
-candle: funeral*, memorial service, wake, cremation, day of the dead, all souls day, remembrance*
+candle: funeral*, memorial service, wake, cremation, day of the dead, all souls day
 ring: wedding, wedding reception, engagement party, bachelor party, stag do, marriage*
 anniversary: anniversary*, wedding anniversary, jubilee
 baby: baby shower*, due date, childbirth, gender reveal
@@ -158,7 +159,7 @@ passport: passport*, visa, visa appointment
 motorbike: motorbike*, motorcycle*, moped*
 charger: charging station, electric car, ev charging, wallbox*
 tire: tire*, tyre*, winter tires, winter tyres
-globe: earth day, world trip, globe*, environment day
+globe: world trip, globe*
 suitcase: packing, pack bags, suitcase*, luggage*
 tram: tram*, streetcar*
 subway: subway*, underground, metro
@@ -166,7 +167,7 @@ taxi: taxi*, cab, uber
 ambulance: ambulance*, paramedic*, red cross
 police: police*
 firetruck: fire department, fire brigade, firefighter*, fire truck, fire engine
-tractor: tractor*, harvest*, agricultur*
+tractor: tractor*, agricultur*
 excavator: excavator*, digger*, excavation
 crane: construction site, crane, topping out ceremony, construction*
 helicopter: helicopter*
@@ -183,7 +184,7 @@ lighthouse: lighthouse*
 castle: castle*, palace*, renaissance fair*, medieval*
 city: city*, city trip, city break, sightseeing*, downtown
 factory: factory*, plant tour
-island: island*, caribbean, hawaii*, maldives
+island: island*, caribbean, hawaii*
 volcano: volcano*
 trafficlight: driving lesson*, driving test*, driver s license, driving licence, driving school, dmv
 roadworks: roadworks, road works, road closed, road closure, detour
@@ -418,7 +419,7 @@ scales: lawyer*, court*, attorney*, solicitor*, notary*, jury duty, legal*, divo
 testament: last will*, inheritance*, probate*, write will, estate planning
 document: document*, form*, city hall, town hall, registration*, sign up, application deadline
 privacy: privacy*, gdpr*, password*, cyber security
-shield: security*, military*, army*, veterans day
+shield: security*, military*, army*
 viewing: house viewing*, flat viewing*, viewing*, apartment*, real estate*, realtor*, estate agent*
 sportshall: sports hall, gymnasium, pe class, indoor practice
 heart: valentine*, date, date night*, romantic*
@@ -430,7 +431,7 @@ winter: winter*, snowman, first day of winter
 snowflake: snow, snow*, frost, frosty
 snowshovel: shovel snow, snow removal, clear snow, snow shovel*
 leaf: autumn*, fall break, rake leaves, first day of fall
-flower: flower*, florist*, garden*, gardening, may day
+flower: flower*, florist*, garden*, gardening
 sunflower: sunflower*, harvest festival
 tulip: tulip*, spring break, first day of spring, springtime
 rose: rose, roses, bouquet*
@@ -463,59 +464,59 @@ dove: peace*, pentecost*, whit monday, dove, doves
 angel: angel*, nativity play, nativity*
 egg: easter*, good friday, egg*, maundy thursday
 easterbasket: easter basket*, egg hunt*, easter egg hunt
-lantern: lantern*, chinese new year, lunar new year, st martin s day, mid autumn festival
+lantern: lantern*, st martin s day
 pumpkin: halloween*, pumpkin*, trick or treat*
 ghost: ghost*, haunted*
 witch: witch*, walpurgis*
 bat: bats, bat night, vampire*, batman*
 mask: carnival*, mardi gras, costume*, masquerade*, fancy dress
 firework: new year*, new years eve, new year s eve, fireworks*, fourth of july, 4th of july, diwali
-crown: epiphany*, three kings*, coronation*, king s day, kings day
-flag: national day*, independence day, labor day, labour day, memorial day, flag day
+crown: epiphany*, three kings*, coronation*
+flag: national day*, independence day, labor day, labour day, flag day
 clover: st patrick*, lottery*, raffle*, lucky*
 turkey: thanksgiving*, turkey dinner, friendsgiving
 menorah: hanukkah*, chanukah*, menorah
 crescent: ramadan*, eid*, iftar*
 party: party*, *party, celebration*, celebrate, ball, farewell*, gala*
-flag-at: austria*, vienna, salzburg, innsbruck
-flag-de: germany*, berlin, munich, hamburg, cologne
-flag-ch: switzerland*, zurich, geneva, basel, bern
-flag-it: italy*, rome, venice, milan, tuscany, sicily, sardinia
-flag-fr: france*, paris, provence, bastille day
-flag-es: spain*, barcelona, madrid, ibiza
-flag-pt: portugal*, lisbon, porto, algarve
-flag-nl: netherlands*, holland*, amsterdam
-flag-be: belgium*, brussels
+flag-at: austria*
+flag-de: germany*
+flag-ch: switzerland*, zurich, basel, bern
+flag-it: italy*, tuscany, sicily, sardinia
+flag-fr: france*, provence, bastille day
+flag-es: spain*, madrid, ibiza
+flag-pt: portugal*, porto, algarve
+flag-nl: netherlands*, holland*
+flag-be: belgium*
 flag-lu: luxembourg*
 flag-ie: ireland*, dublin
-flag-gb: england*, london*, united kingdom, great britain, uk trip, uk
+flag-gb: england*, united kingdom, great britain, uk trip, uk
 flag-sct: scotland*, edinburgh, glasgow, burns night
-flag-dk: denmark*, copenhagen
+flag-dk: denmark*
 flag-se: sweden*, stockholm, midsummer
 flag-no: norway*, oslo
 flag-fi: finland*, helsinki, lapland
-flag-is: iceland*, reykjavik
+flag-is: iceland*
 flag-ee: estonia*, tallinn
 flag-lv: latvia*, riga
 flag-lt: lithuania*, vilnius
 flag-pl: poland*, warsaw, krakow
-flag-cz: czech*, prague
-flag-hu: hungary*, budapest
+flag-cz: czech*
+flag-hu: hungary*
 flag-ro: romania*, bucharest
 flag-bg: bulgaria*, sofia trip
-flag-gr: greece*, athens, crete, corfu, santorini
+flag-gr: greece*, crete, corfu
 flag-hr: croatia*, zagreb, dubrovnik
 flag-ua: ukraine*, kyiv
-flag-tr: turkey trip, istanbul, antalya, türkiye
+flag-tr: turkey trip, antalya, türkiye
 flag-eu: europe*, european union, europe day
-flag-us: usa, new york, america*, california, florida, las vegas, los angeles, united states
-flag-ca: canada*, toronto, vancouver
-flag-br: brazil*, rio de janeiro
+flag-us: usa, new york, america*, california, florida, los angeles, united states
+flag-ca: canada*, toronto
+flag-br: brazil*
 flag-ar: argentina*, buenos aires
-flag-jp: japan*, tokyo, kyoto
-flag-cn: china, china trip, beijing, shanghai
-flag-in: india, india trip, holi
-flag-th: thailand*, bangkok, phuket
+flag-jp: japan*
+flag-cn: china, china trip
+flag-in: india, india trip
+flag-th: thailand*, phuket
 flag-jm: jamaica*, reggae*
 raisedbed: raised bed*, vegetable bed*, garden bed*
 weeds: weeding, weeds, pull weeds
@@ -578,6 +579,97 @@ grandma: senior citizens*, seniors
 ring: jeweler*, jeweller*
 cleaning: declutter*, clear out*
 presentation: info evening*, information evening*
+palmsunday: palm sunday
+goodfriday: good friday*, stations of the cross
+corpuschristi: corpus christi
+maypole: maypole*, may day
+womensday: women s day, womens day, international women s day
+aprilfools: april fool*, april 1st, 1st of april
+poppy: remembrance*, veterans day, memorial day, armistice day, anzac day, poppy day
+candle: all saints day, all saints
+harvest: harvest festival*, harvest*
+lucia: st lucia*, saint lucy*, lucia day
+goose: goose*, geese
+starofdavid: passover*, purim, rosh hashanah, yom kippur, sukkot, shavuot, shabbat, seder, bar mitzvah*, bat mitzvah*
+lotus: vesak*, buddha*
+diya: diwali*, deepavali*
+colorpowder: holi, holi festival
+redlantern: chinese new year, lunar new year, mid autumn festival
+kinara: kwanzaa
+crown: king s day, kings day, three kings
+church: candlemas*, reformation day, all souls
+crescent: ashura*, mawlid*, laylat al qadr
+tulip: nowruz*
+fasting: lent
+fire: st john s eve
+playground: children s day
+globe: earth day, environment day
+shopping: cyber monday, singles day
+robot: star wars day, may the 4th
+flag-us: juneteenth, martin luther king*, mlk day, presidents day, columbus day, chicago, miami, boston, hawaii, orlando
+flag-gb: liverpool, manchester, oxford, cambridge
+flag-de: frankfurt, dresden, stuttgart, nuremberg, heidelberg
+flag-it: verona, naples, turin, bologna, amalfi
+flag-fr: marseille, strasbourg, lyon, bordeaux
+flag-es: seville, granada, malaga
+flag-be: bruges, ghent
+castle: neuschwanstein, versailles
+city: city trip*, city break*, bratislava, ljubljana, belgrade, sarajevo, sofia, abu dhabi, hong kong, seoul, mumbai, delhi, vaduz, monaco, tel aviv, melbourne, vancouver, montreal
+city-paris: paris, eiffel tower
+city-london: london*, big ben
+city-rome: rome, colosseum, vatican
+city-pisa: pisa, leaning tower
+city-venice: venice
+city-florence: florence
+city-milan: milan
+city-berlin: berlin
+city-munich: munich
+city-cologne: cologne
+city-hamburg: hamburg
+city-vienna: vienna
+city-salzburg: salzburg
+city-graz: graz
+city-innsbruck: innsbruck
+city-hallstatt: hallstatt
+city-lucerne: lucerne
+city-zermatt: zermatt, matterhorn
+city-geneva: geneva
+city-amsterdam: amsterdam
+city-brussels: brussels
+city-copenhagen: copenhagen
+city-reykjavik: reykjavik
+city-lisbon: lisbon
+city-barcelona: barcelona
+city-prague: prague
+city-budapest: budapest
+city-athens: athens, acropolis
+city-santorini: santorini, mykonos
+city-istanbul: istanbul
+city-moscow: moscow, st petersburg
+city-newyork: new york*, nyc, manhattan, statue of liberty
+city-sanfrancisco: san francisco, golden gate
+city-lasvegas: las vegas, vegas
+city-washington: washington
+city-seattle: seattle
+city-rio: rio de janeiro, rio
+city-mexico: mexico*, cancun
+city-dubai: dubai
+city-cairo: cairo, egypt*, pyramids
+city-marrakesh: marrakesh, marrakech, morocco*
+city-capetown: cape town, south africa*
+city-jerusalem: jerusalem
+city-mecca: mecca, hajj, umrah
+city-agra: agra, taj mahal
+city-beijing: beijing, great wall
+city-shanghai: shanghai
+city-kualalumpur: kuala lumpur, malaysia*
+city-singapore: singapore
+city-sydney: sydney, australia*, new zealand*
+city-tokyo: tokyo
+city-kyoto: kyoto, osaka
+city-bangkok: bangkok
+island: bali, maldives, malta, cyprus, mauritius
+barbara: st barbara*, saint barbara*
 `,
   weak: `
 update: update
@@ -593,7 +685,7 @@ gear: work, shift, job, on call, working
 trip: trip, trips
 palm: vacation*, holiday, holidays, travel*, pto, annual leave
 doctor: check, follow up
-church: church*, mass, sunday service, ascension day, corpus christi, pilgrimage*, worship, bible study
+church: church*, mass, sunday service, ascension day, pilgrimage*, worship, bible study
 shopping: buy, pick up, collect
 calendar: appointment, event, calendar, save the date
 baby: baby, babies

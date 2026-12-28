@@ -66,6 +66,14 @@ const byRules = (title, text, rules) => {
   return best(text, terms);
 };
 
+/* "City trip to Rome": the place says more than the word for travelling, and a city more than its country. */
+const TRAVEL = new Set(['city', 'palm', 'trip', 'signpost', 'suitcase']);
+const morePrecise = (icon, text, terms) => {
+  const place = prefix => best(text, terms.filter(t => t.icon.startsWith(prefix)));
+  if (TRAVEL.has(icon)) return place('city-') ?? place('flag-') ?? icon;
+  return icon?.startsWith('flag-') ? place('city-') ?? icon : icon;
+};
+
 /** Name of the icon that fits the title, or fallback. Own rules come first, then emoji, then the word lists. */
 export function matchIcon(title, { languages = ['de', 'en'], rules, fallback = 'calendar' } = {}) {
   const raw = String(title ?? ''), text = normalize(raw);
@@ -75,7 +83,8 @@ export function matchIcon(title, { languages = ['de', 'en'], rules, fallback = '
   const emoji = byEmoji(raw);
   if (emoji) return emoji;
   for (let level = 0; level < LEVELS.length; level++) {
-    const icon = best(text, lists.flatMap(list => list[level]));
+    const terms = lists.flatMap(list => list[level]);
+    const icon = morePrecise(best(text, terms), text, terms);
     if (icon) return icon;
   }
   return fallback;

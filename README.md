@@ -1,6 +1,6 @@
 # calendar-event-icons
 
-More than 500 animated SVG icons for calendar events. The library picks the fitting one from the title of the event, in German and English: "Dentist" gives a tooth, "Restmüll" the grey bin, "Trip to Rome" the Italian flag.
+More than 600 animated SVG icons for calendar events. The library picks the fitting one from the title of the event, in German and English: "Dentist" gives a tooth, "Restmüll" the grey bin, "Trip to Rome" the Colosseum.
 
 No dependencies, no network access, works in the browser and in Node 18 or newer.
 
@@ -95,7 +95,7 @@ npm run build    # writes svg/, dist/ and demo/index.html
 
 ## Deutsch
 
-Über 500 bewegte SVG-Symbole für Kalendertermine. Die Bibliothek sucht das passende anhand des Titels aus, auf Deutsch und Englisch:
+Über 600 bewegte SVG-Symbole für Kalendertermine. Die Bibliothek sucht das passende anhand des Titels aus, auf Deutsch und Englisch:
 
 ```js
 import { eventIcon } from 'calendar-event-icons';

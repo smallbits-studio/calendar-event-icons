@@ -2,6 +2,7 @@
    strong beats normal beats weak; inside a level the longest word wins. */
 export default {
   strong: `
+lotus: buddhas geburtstag
 cake: geburtstag*, *geburtstag, geb, gebfeier*, gebparty*, geb party, 20ger, 20ga, 30ger, 30ga, 40ger, 40ga, 50ger, 50ga, 60ger, 60ga, 70ger, 70ga, 80ger, 80ga, 90ger, 90ga, 18er, 20er, 30er, 40er, 50er, 60er, 70er, 80er, 90er, 100er, 18ter, 30ter, 40ter, 50ter, 60ter
 candle: beerdigung*, begräbnis*, todestag*, trauerfeier*, verabschiedung, bestattung*, urnenbeisetzung, allerheiligen, allerseelen, gedenk*
 ring: hochzeit, hochzeitsfeier, polterabend, verlobung*, trauung, standesamt*, heirat*, eheringe
@@ -179,13 +180,13 @@ sailboat: segeln, segel*, segelkurs*, bootsfahrt*, boot, bootsschein, regatta
 canoe: kanu*, kajak*, rudern, rafting*, ruderboot, paddeln
 map: schnitzeljagd*, schatzsuche*, landkarte*, stadtplan, route planen, wanderkarte
 compass: orientierungslauf, kompass, geocaching*
-signpost: wegweiser, weggabelung, städtetrip*, stadtrundgang
+signpost: wegweiser, weggabelung, stadtrundgang
 lighthouse: leuchtturm*, nordsee*, ostsee*
 castle: burg, burgbesichtigung, schloss*, ritterfest*, burgfest, festung
 city: stadt, stadtführung*, städtereise*, stadtbummel, innenstadt
 factory: fabrik*, werksbesichtigung, betriebsbesichtigung, werksführung
-island: insel*, karibik, malediven, kanaren, mallorca
-volcano: vulkan*, teneriffa, lanzarote
+island: insel*, karibik, kanaren, mallorca
+volcano: vulkan*, lanzarote
 trafficlight: ampel*, fahrschule*, fahrstunde*, verkehrserziehung, fahrprüfung*, führerschein*, theorieprüfung
 roadworks: straßensperre*, umleitung, bauarbeiten, straßenbau
 parking: parkplatz*, parken, parkhaus, parkschein, parkpickerl
@@ -339,7 +340,7 @@ magic: zauber*, zaubershow, zauberer
 clown: clown*, kasperl*, kasperletheater, puppentheater
 circus: zirkus*, circus*
 film: kino*, film*, kinoabend, openairkino, premiere kino
-ferriswheel: riesenrad*, jahrmarkt*, kirmes*, kirtag*, prater*, volksfest*, rummel, messepark
+ferriswheel: riesenrad*, kirmes*, kirtag*, prater*, volksfest*, rummel, messepark
 rollercoaster: freizeitpark*, achterbahn*, europapark*, europa park, disneyland, vergnügungspark, funworld, skyline park, erlebnispark
 carousel: karussell*, ringelspiel
 playground: spielplatz*, indoorspielplatz
@@ -431,8 +432,8 @@ winter: weihnachtsferien, winterferien*, schneemann*, winterfest*, wintereinbruc
 snowflake: schnee, schneefall*, frost, erster schnee, schnee*, eiszeit
 snowshovel: schneeschaufeln, schneeräum*, schnee schaufeln, winterdienst*, schneeschippen
 leaf: herbst*, herbstferien, herbstbeginn, laub*, laub rechen
-flower: pfingst*, frühling*, garten*, blumen*, blumenmarkt, frühjahr*, floristin, florist*, osterglocken
-sunflower: sonnenblume*, erntedank*, erntedankfest
+flower: pfingstferien, frühling*, garten*, blumen*, blumenmarkt, frühjahr*, floristin, florist*, osterglocken
+sunflower: sonnenblume*
 tulip: tulpe*, frühlingsbeginn, frühlingsanfang, frühlingsfest
 rose: rose, rosen, blumenstrauß, rosen*
 acorn: eichel*, kastanien*, kastanien sammeln, nüsse*, wald, waldtag*, waldkindergarten, waldspielgruppe
@@ -462,7 +463,7 @@ snowglobe: schneekugel*, winterzauber*, winterwunderland
 ornament: christbaum schmücken, baum schmücken, weihnachtsdeko*, christbaumkugeln, christbaumschmuck
 dove: frieden*, pfingstsonntag, heiliger geist
 angel: engel, engel*, krippenspiel*, christkind*, schutzengel*
-egg: osterferien, oster*, karfreitag, gründonnerstag, ostermontag, ostersonntag, karsamstag, eier*
+egg: osterferien, oster*, gründonnerstag, ostermontag, ostersonntag, karsamstag, eier*
 easterbasket: osterkorb*, osternest*, ostereiersuche*, eiersuche*, speisenweihe
 lantern: laternen*, martinsfest*, laternenfest*, st martin, martinstag, laternenumzug*, sankt martin
 pumpkin: halloween*, kürbis*
@@ -472,51 +473,51 @@ bat: fledermaus*, fledermäuse, vampir*, batman*
 mask: fasching*, karneval*, fasnacht*, fastnacht*, narren*, kostüm*, maskenball*, faschingsumzug, verkleiden, rosenmontag, faschingsdienstag, guggenmusik, fasnat*
 firework: silvester*, neujahr*, feuerwerk*, jahreswechsel
 crown: heilige drei könige, dreikönig*, hl drei könige, königs*, sternsinger*, könige
-flag: nationalfeiertag*, staatsfeiertag, tag der arbeit, landesfeiertag, unabhängigkeitstag, erster mai, 1 mai, maibaum*
+flag: nationalfeiertag*, staatsfeiertag, tag der arbeit, landesfeiertag, unabhängigkeitstag, erster mai, 1 mai
 clover: glücks*, st patrick s day, st patricks day, lotto*, tombola*, kleeblatt, lotterie
-turkey: thanksgiving*, truthahn*, martinigansl*, martinigans*, gansl*, gans, ganslessen
+turkey: thanksgiving*, truthahn*, martinigans*, gansl*
 menorah: chanukka*, hanukkah
 crescent: ramadan*, zuckerfest*, opferfest*, eid, bayram, fastenbrechen
 party: party*, *party, feier, *feier, fest, *fest, fescht, *fescht, geburtstagsparty, fete, *ball, ball, *hock fest
-flag-at: österreich*, wien, salzburg, tirol, graz, linz, innsbruck, kärnten, steiermark
-flag-de: deutschland*, berlin, münchen, hamburg, köln, tag der deutschen einheit, bayern
-flag-ch: schweiz*, zürich, basel, bern, st gallen, luzern, bundesfeier
-flag-it: italien*, rom, venedig, südtirol, gardasee, toskana, mailand, sizilien, sardinien, jesolo, florenz
-flag-fr: frankreich*, paris, elsass, nizza, korsika, bretagne
-flag-es: spanien*, barcelona, madrid, valencia, andalusien, ibiza
-flag-pt: portugal*, lissabon, madeira, algarve, porto
-flag-nl: niederlande*, holland*, amsterdam, rotterdam
-flag-be: belgien*, brüssel, antwerpen
+flag-at: österreich*, tirol, linz, kärnten, steiermark
+flag-de: deutschland*, tag der deutschen einheit, bayern
+flag-ch: schweiz*, zürich, basel, bern, st gallen, bundesfeier
+flag-it: italien*, südtirol, gardasee, toskana, sizilien, sardinien, jesolo
+flag-fr: frankreich*, elsass, nizza, korsika, bretagne
+flag-es: spanien*, madrid, valencia, andalusien, ibiza
+flag-pt: portugal*, madeira, algarve, porto
+flag-nl: niederlande*, holland*, rotterdam
+flag-be: belgien*, antwerpen
 flag-lu: luxemburg*
 flag-ie: irland*, dublin
-flag-gb: england*, london, großbritannien, vereinigtes königreich
+flag-gb: england*, großbritannien, vereinigtes königreich
 flag-sct: schottland*, edinburgh
-flag-dk: dänemark*, kopenhagen
+flag-dk: dänemark*
 flag-se: schweden*, stockholm, midsommar
 flag-no: norwegen*, oslo, nordkap
 flag-fi: finnland*, helsinki, lappland
-flag-is: island, islandreise, reykjavik
+flag-is: island, islandreise
 flag-ee: estland*, tallinn
 flag-lv: lettland*, riga
 flag-lt: litauen*, vilnius
 flag-pl: polen, warschau, krakau, danzig
-flag-cz: tschechien*, prag, brünn
-flag-hu: ungarn*, budapest, plattensee
+flag-cz: tschechien*, brünn
+flag-hu: ungarn*, plattensee
 flag-ro: rumänien*, bukarest
 flag-bg: bulgarien*, sofia reise, goldstrand
-flag-gr: griechenland*, athen, kreta, korfu, rhodos, santorin
+flag-gr: griechenland*, kreta, korfu, rhodos
 flag-hr: kroatien*, zagreb, istrien, split, dubrovnik
 flag-ua: ukraine*, kiew
-flag-tr: türkei*, istanbul, antalya
+flag-tr: türkei*, antalya
 flag-eu: europatag*, europawahl*, eu wahl, europa
-flag-us: usa, amerika*, new york, kalifornien, florida, las vegas, los angeles
-flag-ca: kanada*, toronto, vancouver
-flag-br: brasilien*, rio de janeiro
+flag-us: usa, amerika*, kalifornien, florida, los angeles
+flag-ca: kanada*, toronto
+flag-br: brasilien*
 flag-ar: argentinien*, buenos aires
-flag-jp: japan, japanreise, tokio, tokyo
-flag-cn: china, chinareise, peking, shanghai
-flag-in: indien*, holi
-flag-th: thailand*, bangkok, phuket
+flag-jp: japan, japanreise
+flag-cn: china, chinareise
+flag-in: indien*
+flag-th: thailand*, phuket
 flag-jm: jamaika*, reggae*
 raisedbed: hochbeet*, gemüsebeet*, beet anlegen, beete*
 weeds: unkraut*, jäten, unkraut jäten, löwenzahn*
@@ -584,6 +585,107 @@ ring: juwelier*, goldschmied*
 ballot: volksbegehren*
 cleaning: ausmisten, keller ausmisten, entrümpel*
 presentation: infoabend*, informationsabend*
+palmsunday: palmsonntag*, palmbuschen*, palmkätzchen, palmweihe
+goodfriday: karfreitag*, kreuzweg*
+corpuschristi: fronleichnam*
+maypole: maibaum*
+womensday: weltfrauentag*, frauentag*, internationaler frauentag
+aprilfools: aprilscherz*, 1 april, erster april
+poppy: volkstrauertag*, heldengedenktag
+candle: totensonntag*, ewigkeitssonntag
+harvest: erntedank*, erntefest*
+lucia: luciafest*, lucia, luzia, luciatag
+barbara: barbaratag*, barbarazweig*
+goose: martinigansl*, martinsgans*, ganslessen, gansessen, gans, gänse*, martini
+starofdavid: pessach*, purim*, rosch ha schana, rosch haschana, jom kippur, sukkot, laubhüttenfest, schawuot, sabbat, schabbat, bar mizwa, bat mizwa
+lotus: vesakh*, vesak*, buddha*
+diya: diwali*, lichterfest
+colorpowder: holi, holi fest
+redlantern: chinesisches neujahr, chinesisches neujahrsfest, mondneujahr, frühlingsfest china
+kinara: kwanzaa
+dove: pfingst*
+church: buß und bettag*, bettag, eidgenössischer bettag, reformationstag*, mariä geburt, mariä lichtmess, lichtmess, josefitag, josefstag, josefi, weißer sonntag, herz jesu*, christkönig*, patrozinium*, leopolditag, leopoldi, rupertitag, epiphanie, namenstag*
+crescent: aschura*, mevlid*, mawlid*, lailat al qadr
+tulip: nouruz*, newroz*, nowruz*
+mask: schmutziger donnerstag, gumpiger donnerstag, weiberfastnacht*, altweiber*, unsinniger donnerstag
+fire: johannistag*, johannisnacht, sechseläuten
+firetruck: florianitag*, floriani
+deer: hubertustag*, hubertusmesse
+target: knabenschiessen
+ferriswheel: kirchweih*, chilbi*, kerwe, kerb, jahrmarkt*
+playground: kindertag*, weltkindertag*, tag des kindes
+globe: tag der umwelt, umwelttag*, earth day
+flag: tag der fahne, bundesfeiertag, landesfeiertag*
+champagne: berchtoldstag, bärzelistag
+snowflake: eisheilige*
+rain: siebenschläfer*
+shopping: cyber monday, singles day
+flag-ch: näfelser fahrt, genfersee, lausanne, winterthur
+flag-us: juneteenth, martin luther king day, presidents day, chicago, miami, boston, hawaii, orlando
+flag-de: frankfurt, stuttgart, leipzig, dresden, nürnberg, heidelberg, bremen, düsseldorf, hannover, freiburg, augsburg, regensburg, rothenburg, ulm, trier, lübeck, rostock
+flag-at: klagenfurt, villach, wörthersee
+flag-fr: marseille, straßburg, lyon, bordeaux, colmar, cannes
+flag-it: verona, neapel, turin, bologna, triest, meran, bozen, siena, rimini, lignano, bibione, comer see, amalfi, capri
+flag-es: sevilla, granada, malaga, gran canaria
+flag-gb: liverpool, manchester, oxford, cambridge
+flag-be: brügge, gent
+castle: neuschwanstein, schönbrunn, versailles
+city: städtetrip*, städteurlaub, bratislava, pressburg, ljubljana, laibach, belgrad, sarajevo, sofia, abu dhabi, hongkong, seoul, mumbai, delhi, vaduz, monaco, tel aviv, johannesburg, melbourne, vancouver, montreal, taipeh, hanoi
+city-paris: paris, eiffelturm, louvre
+city-london: london, big ben
+city-rome: rom, kolosseum, vatikan
+city-pisa: pisa, schiefer turm
+city-venice: venedig, gondelfahrt venedig, gondola
+city-florence: florenz
+city-milan: mailand
+city-berlin: berlin, brandenburger tor
+city-munich: münchen
+city-cologne: köln, kölner dom
+city-hamburg: hamburg, elbphilharmonie, reeperbahn
+city-vienna: wien, stephansdom
+city-salzburg: salzburg
+city-graz: graz
+city-innsbruck: innsbruck, goldenes dachl
+city-hallstatt: hallstatt
+city-lucerne: luzern
+city-zermatt: zermatt, matterhorn
+city-geneva: genf
+city-amsterdam: amsterdam
+city-brussels: brüssel, atomium
+city-copenhagen: kopenhagen
+city-reykjavik: reykjavik
+city-lisbon: lissabon
+city-barcelona: barcelona, sagrada familia
+city-prague: prag, karlsbrücke
+city-budapest: budapest
+city-athens: athen, akropolis
+city-santorini: santorin, santorini, mykonos
+city-istanbul: istanbul
+city-moscow: moskau, st petersburg
+city-newyork: new york, nyc, manhattan, freiheitsstatue
+city-sanfrancisco: san francisco, golden gate
+city-lasvegas: las vegas
+city-washington: washington
+city-seattle: seattle
+city-rio: rio de janeiro, rio
+city-mexico: mexiko*, mexico city, chichen itza, cancun
+city-dubai: dubai
+city-cairo: kairo, ägypten*, pyramiden, hurghada, luxor
+city-marrakesh: marrakesch, marokko*
+city-capetown: kapstadt, südafrika*
+city-jerusalem: jerusalem
+city-mecca: mekka, hadsch, umrah
+city-agra: agra, taj mahal
+city-beijing: peking
+city-shanghai: shanghai
+city-kualalumpur: kuala lumpur, malaysia*
+city-singapore: singapur
+city-sydney: sydney, australien*, neuseeland*
+city-tokyo: tokio, tokyo
+city-kyoto: kyoto, osaka
+city-bangkok: bangkok
+island: bali, malediven, malta, zypern, mauritius
+volcano: teneriffa
 `,
   weak: `
 update: update
