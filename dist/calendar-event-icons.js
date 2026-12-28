@@ -2368,6 +2368,18 @@ city-kyoto: kyoto, osaka
 city-bangkok: bangkok
 island: bali, maldives, malta, cyprus, mauritius
 barbara: st barbara*, saint barbara*
+soccer: soccer practice, soccer training
+basketball: basketball practice
+volleyball: volleyball practice
+baseball: baseball practice
+tennis: tennis practice, tennis training
+swim: swim practice
+hockey: hockey practice
+music: choir practice
+piano: piano practice
+guitar: guitar practice
+violin: violin practice
+drum: drum practice
 `,
   weak: `
 update: update
