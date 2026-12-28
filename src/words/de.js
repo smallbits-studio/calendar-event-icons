@@ -54,7 +54,7 @@ nails: nagelstudio, nägel*, maniküre, nagel*, gelnägel
 tattoo: tattoo*, tätowier*, piercing*
 yoga: yoga*, pilates*, meditation*, qigong, tai chi, stretching
 sauna: sauna*, dampfbad, infrarotkabine
-paw: tierarzt*, tierärztin, tierklinik*, haustier*, wurmkur, kastration
+paw: tierarzt*, tierärztin, tierklinik*, haustier*, kastration
 dog: hund*, hundeschule*, gassi*, welpe*, *hund
 cat: katze*, kater, kätzchen, *katze
 horse: pferd*, reiten*, reitstunde*, reitkurs, reitunterricht, ponyreiten, pony*, reitstall, voltigieren
@@ -202,7 +202,7 @@ key: schlüssel*, schlüsselübergabe, wohnungsübergabe, hausübergabe, schlüs
 mower: rasen*, rasenmähen, mähen, mähroboter
 watering: gießen, blumen gießen, bewässerung*
 radiator: heizung*, heizungswartung, heizkörper*, thermenwartung, kundendienst heizung
-parcel: paket*, dhl, päckchen, retoure*
+parcel: paket*, dhl, päckchen
 mail: post, brief, briefe, briefwahl, postamt, einschreiben
 sofa: sofa*, couch*, möbel*, möbelhaus, fernsehabend sofa
 lamp: lampe*, leuchte*, licht, beleuchtung
@@ -229,7 +229,7 @@ shovel: umgraben, spaten*, spatenstich
 wheelbarrow: schubkarre*, erde holen, gartenarbeit*, gartenbau
 plant: pflanzen, umtopfen, zimmerpflanze*, gärtnerei, pflanzenmarkt, pflanzentausch
 cactus: kaktus*, kakteen*
-planting: baum pflanzen, bäume*, baumpflege*, obstbaum*, baumschnitt, hecke*, heckenschnitt
+planting: baum pflanzen, bäume*, baumpflege*, obstbaum*, hecke*, heckenschnitt
 solar: solar*, photovoltaik*, pv anlage, balkonkraftwerk
 battery: batterie*, batterien wechseln, akku*
 windmill: windrad*, windmühle*, windpark
@@ -304,7 +304,7 @@ pancakes: pfannkuchen*, palatschinken*, kaiserschmarrn*
 waffle: waffel*
 fondue: fondue*
 shopping: einkauf*, *einkauf, einkaufen, shopping*, supermarkt*, markt, *markt, wochenmarkt*, bummeln, hofer, spar, lidl, aldi
-money: geld*, bank, banktermin, bankberater*, steuer*, steuerberater*, steuererklärung, rechnung*, überweisung, miete*, krypto*, versicherung*, kredit*, finanzamt, crypto, liquidität
+money: geld*, bank, banktermin, bankberater*, steuer*, steuerberater*, steuererklärung, überweisung, miete*, krypto*, versicherung*, kredit*, finanzamt, crypto, liquidität
 salary: gehalt*, lohn*, lohnverhandlung*, gehaltsgespräch*, zahltag, gehaltserhöhung
 piggybank: weltspartag*, sparen, sparschwein, sparbuch, bausparer*, taschengeld*
 fleamarket: flohmarkt*, *flohmarkt, tauschbörse, basar*, bazar, trödelmarkt, kleidertausch, kinderkleiderbasar
@@ -389,7 +389,7 @@ piechart: statistik*, auswertung*, umfrage*
 handshake: vertrag*, verhandlung*, vorstellungsgespräch*, bewerbungsgespräch*, kundentermin*, kunden*, geschäftsessen, unterzeichnung
 team: team*, teambuilding*, teamsitzung, betriebsausflug, betriebsversammlung, firmenfeier*, workshop*, generalversammlung*, jahreshauptversammlung, versammlung*, *versammlung
 idcard: ausweis*, personalausweis*, id austria, mitgliedsausweis, handysignatur
-server: server*, backup*, updates, wartungsfenster
+server: server*, backup*, wartungsfenster
 code: programmier*, coding*, hackathon*, sprint*, deploy*, coder dojo, informatik*
 laptop: computer*, laptop*, pc, homeoffice*, home office, webinar*, online kurs, edv*, it*
 smartphone: handy*, smartphone*, sim karte, handyvertrag, iphone*
@@ -451,7 +451,7 @@ sunrise: sonnenaufgang*, sonnenuntergang*, frühschicht*, sommersonnenwende
 moon: übernacht*, schlafen, vollmond*, neumond, nachtdienst*, nachtschicht*, pyjamaparty, *übernachtung, lange nacht*, bettgehzeit
 tree: weihnacht*, christtag, heiliger abend, heilig abend, heiligabend, stefanitag, stephanstag, stefanstag, christbaum*, zweiter weihnachtstag, weihnachtsfeier*, *weihnachtsfeier, weihnachten
 wreath: advent*, adventkranz*, adventskranz*, erster advent
-santa: nikolaus*, nikolo*, krampus*, weihnachtsmann, klausabend, samichlaus
+santa: nikolaus*, nikolo*, weihnachtsmann, klausabend, samichlaus
 candycane: zuckerstange*
 gingerbread: lebkuchen*
 sleigh: pferdeschlitten*, schlittenfahrt*, kutschenfahrt
@@ -518,8 +518,78 @@ flag-cn: china, chinareise, peking, shanghai
 flag-in: indien*, holi
 flag-th: thailand*, bangkok, phuket
 flag-jm: jamaika*, reggae*
+raisedbed: hochbeet*, gemüsebeet*, beet anlegen, beete*
+weeds: unkraut*, jäten, unkraut jäten, löwenzahn*
+pruning: baumschnitt*, baum schneiden, bäume schneiden, obstbaumschnitt*, obstbäume schneiden, rosen schneiden, rosenschnitt, rebschnitt, sträucher schneiden, strauchschnitt
+descale: entkalk*, kaffeemaschine entkalken, wasserkocher entkalken
+filter: filter, filterwechsel*, filter wechseln, filter tauschen, filter reinigen, luftfilter*, wasserfilter*, pollenfilter*, lüftungsfilter*
+curtains: vorhang, vorhänge*, gardine*, vorhänge waschen, rollo, rollos
+carpet: teppich*, teppichreinigung
+clothesdonation: altkleider*, kleidersammlung*, kleiderspende*, kleidercontainer*
+hazardous: problemstoff*, sondermüll*, schadstoff*, giftmüll*, altöl, problemmüll
+fuel: tanken, volltanken, auto tanken, tankstelle*, benzin, diesel
+vignette: vignette*, autobahnvignette, maut, mautvignette
+rentalcar: mietauto*, mietwagen*, leihwagen*, leihauto*, carsharing
+invoice: rechnung*, *rechnung, zahlung fällig
+contractend: kündigung*, kündigen, *kündigung, abo kündigen, vertrag kündigen, vertragsende, abo läuft ab, vertrag läuft aus
+voucher: gutschein*, *gutschein, gutschein einlösen, rabatt*
+warranty: garantie*, *garantie, gewährleistung*
+returns: rücksendung*, retoure*, zurückschicken, rückgabefrist, umtausch*
+donation: spende, spenden, spendenaktion*, spendenlauf, sammelaktion
+blood: blut spenden
+colonoscopy: darmspiegelung*, koloskopie*, magenspiegelung*, gastroskopie*, darmkrebsvorsorge
+deworming: entwurm*, wurmkur*, wurmtablette*
+period: periode, menstruation*, regelblutung, zyklus
+fertility: eisprung*, kinderwunsch*, fruchtbare tage, ivf
+supportgroup: selbsthilfe*, anonyme alkoholiker, trauergruppe*
+eyelashes: wimpern*, lashes, wimpernverlängerung, wimpernlifting
+waxing: waxing*, sugaring, enthaarung*, haarentfernung*, epilieren
+sunbed: solarium*, sonnenstudio*, sonnenbank
+dirndl: dirndl*, tracht*, lederhose*
+shoemaker: schuster, schuhmacher*, schuhe reparieren, neue sohlen
+padel: padel*, squash*
+sup: stand up paddling, stand up paddle*, stand up paddeln, sup, sup tour
+wrestling: ringen, ringer*, ringkampf*, wrestling*
+canyoning: canyoning*, schluchting*
+bungee: bungee*, bungy*
+quad: quad, quadtour*, quad fahren
+segway: segway*, e scooter tour
+krampus: krampus*, perchten*, tuifl*
+mosque: moschee*, freitagsgebet*
+confession: beichte*, beichtgespräch
+ashcross: aschermittwoch*, aschenkreuz
+fasting: fasten, fastenzeit*, heilfasten, fastenkur, intervallfasten, fastentag
+gravestone: friedhof*, grab, grabpflege*, gräber*, gräbersegnung, grabstein*
+bouncycastle: hüpfburg*, springburg*
+modelmaking: modellbau*, modelleisenbahn*, modellflug*, modell bauen
+drone: drohne*, drohne fliegen, drohnenflug*
+diary: tagebuch*
+kebab: döner*, dönerstag, kebab*, kebap*, dürüm*, falafel*, gyros*
+update: softwareupdate*, software update*, firmware*, systemupdate*, updates
+alarmsystem: alarmanlage*, einbruchschutz*
+flood: hochwasser*, überschwemmung*
+blasting: sprengung*, *sprengung, bombenentschärfung*
+swim: *schwimmen
+health: kardiolog*, herz ultraschall, belastungs ekg, ekg
+dumbbell: zumba*, aerobic*, bauch beine po
+lantern: martinsumzug*, martinssingen
+cow: alpabtrieb*, viehschau*
+motorbike: motocross*, enduro*
+briefcase: praktikum*, *praktikum, lehrstelle*, lehrbeginn, ausbildungsbeginn
+blackboard: vorlesung*, *vorlesung, uni vorlesung, hörsaal*
+graduation: bachelorarbeit*, masterarbeit*, diplomarbeit*
+grandma: senioren*
+fleamarket: *basar
+ring: juwelier*, goldschmied*
+ballot: volksbegehren*
+cleaning: ausmisten, keller ausmisten, entrümpel*
+presentation: infoabend*, informationsabend*
 `,
   weak: `
+update: update
+water: trinken
+bed: ausschlafen
+school: *betreuung
 parcel: lieferung*, *lieferung, zustellung, liefertermin*
 ball: vs, spiel gegen
 house: besuch*, *besuch, treffen, haus, zuhause, daheim, hausverwaltung, eigentümer*, miteigentümer*

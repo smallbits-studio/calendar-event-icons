@@ -644,6 +644,75 @@ const main = {
 
 return { default: main };
 })();
+modules['src/icons/chores.js'] = (() => {
+const paper = 'M10 4 H30 L38 12 V44 H10 Z';
+const parcelBox = '<path d="M7 17 H41 V43 H7 Z" fill="#c98a4b"/><path d="M7 17 L12 8 H36 L41 17 Z" fill="#e0a86a"/><path d="M24 8 V17" stroke="#f3dcc0" stroke-width="5"/>';
+
+const main = {
+  raisedbed: `<g class="nudge"><path d="M12 25 V15 M24 25 V11 M36 25 V15" stroke="#66bb6a" stroke-width="3"/><path d="M12 17 Q4 16 4 8 Q12 8 12 17 Q12 9 19 9 Q19 16 12 17 Z M36 17 Q29 16 29 9 Q36 8 36 17 Q36 8 44 8 Q44 16 36 17 Z" fill="#81c784"/><circle cx="24" cy="9" r="5.5" fill="#ef5350"/></g><path d="M5 24 H43 V29 H5 Z" fill="#5d4037"/><path d="M3 28 H45 V35 H3 Z M3 36.5 H45 V43 H3 Z" fill="#b9814f"/><path d="M8 27 V45 M40 27 V45" stroke="#7a4a2b" stroke-width="4"/>`,
+  weeds: `<path d="M3 34 Q24 29 45 34 V45 H3 Z" fill="#6d4c41"/><path d="M17 34 V44 M17 38 L12 42 M17 37 L22 41" stroke="#d7ccc8" stroke-width="2.2"/><g class="nudge"><path d="M17 33 V15" stroke="#66bb6a" stroke-width="3"/><path d="M17 33 Q12 30 10 31 L9 28 L6 29 L5 25 L2 25 Q8 20 17 33 Z M17 33 Q22 30 24 31 L25 28 L28 29 L29 25 L32 25 Q26 20 17 33 Z" fill="#7cb342"/><path d="M17 11 L25.5 11.0 M17 11 L24.4 15.3 M17 11 L21.2 18.4 M17 11 L17.0 19.5 M17 11 L12.7 18.4 M17 11 L9.6 15.2 M17 11 L8.5 11.0 M17 11 L9.6 6.7 M17 11 L12.8 3.6 M17 11 L17.0 2.5 M17 11 L21.3 3.6 M17 11 L24.4 6.8" stroke="#ffca28" stroke-width="3.4"/><circle cx="17" cy="11" r="4" fill="#fb8c00"/></g><path d="M44 4 L39 17" stroke="#c98a4b" stroke-width="5.4"/><path d="M34 17 L45 21 L38 37 Q31 32 34 17 Z" fill="#b0bec5"/>`,
+  pruning: `<path d="M3 13 Q20 15 45 7" stroke="#8d5a3b" stroke-width="5"/><path d="M12 13 Q7 3 17 3 Q19 9 12 13 Z M38 9 Q42 19 33 20 Q30 13 38 9 Z M9 15 Q14 23 6 25 Q2 19 9 15 Z" fill="#66bb6a"/><path class="snip" d="M27 26 L19 12 Q16 20 22 28 Z" fill="#cfd8dc"/><path class="snip b" d="M22 27 L28 11 Q33 20 27 28 Z" fill="#90a4ae"/><path d="M22 28 Q13 34 14 44 M27 28 Q36 34 34 44" stroke="#ef5350" stroke-width="5.6"/><circle cx="24.5" cy="27.5" r="2.8" fill="#455a64"/>`,
+  descale: `<path d="M13 17 Q12 4 24 4 Q36 4 35 17" stroke="#455a64" stroke-width="4"/><path d="M32 26 L43 16 L46 19 L37 36 Z" fill="#90a4ae"/><path d="M8 40 Q6 17 24 16 Q42 17 40 40 Z" fill="#b0bec5"/><path d="M18 16.5 Q24 11 30 16.5 Z" fill="#455a64"/><path d="M8 34 Q11 29 15 32 Q18 27 23 31 Q27 27 31 31 Q36 28 40 34 V41 H8 Z" fill="#fafafa"/><path d="M14 36.5 h.1 M22 36 h.1 M30 37 h.1 M35 35.5 h.1" stroke="#bcaaa4" stroke-width="3"/><path d="M6 43 H42" stroke="#455a64" stroke-width="4"/><path d="M14 25 Q16 21 20 20" stroke="#fff" stroke-width="2.4"/>`,
+  filter: `<path d="M5 8 H43 V40 H5 Z" fill="#eceff1" stroke="#78909c" stroke-width="4"/><path d="M12 11 V37 M18 11 V37 M24 11 V37 M30 11 V37 M36 11 V37" stroke="#90a4ae" stroke-width="2.6"/><g class="drift"><circle cx="24" cy="24" r="10.5" fill="#26a69a"/><path d="M18.5 25 A6 6 0 0 1 28 19.5 M29.5 23 A6 6 0 0 1 20 28.5" stroke="#fff" stroke-width="2.6"/><path d="M29.5 16.5 V21 H25 Z M18.5 31.5 V27 H23 Z" fill="#fff"/></g>`,
+  curtains: `<path d="M13 9 H35 V40 H13 Z" fill="#81d4fa"/><path d="M24 9 V40 M13 24 H35" stroke="#fafafa" stroke-width="2.6"/><path d="M6 7 H23 Q22 22 11 29 Q14 36 13 44 H6 Z M42 7 H25 Q26 22 37 29 Q34 36 35 44 H42 Z" fill="#ec407a"/><path d="M11 9 Q12 19 8 27 M17 9 Q16 18 10 26 M37 9 Q36 19 40 27 M31 9 Q32 18 38 26" stroke="#ad1457" stroke-width="1.8"/><path d="M6 29 H12 M36 29 H42" stroke="#ffca28" stroke-width="3.4"/><path d="M3 6 H45" stroke="#c98a4b" stroke-width="4"/>`,
+  carpet: `<path d="M10 9 H38 L44 39 H4 Z" fill="#c62828"/><path d="M14 13 H34 L38 35 H10 Z" stroke="#ffca28" stroke-width="2.4"/><path d="M24 16 L31 24 L24 32 L17 24 Z" fill="#ffca28"/><path d="M24 20.5 L27 24 L24 27.5 L21 24 Z" fill="#1565c0"/><path d="M11 5 V8 M17 5 V8 M24 5 V8 M31 5 V8 M37 5 V8 M5 41 V44.5 M12 41 V44.5 M20 41 V44.5 M28 41 V44.5 M36 41 V44.5 M43 41 V44.5" stroke="#f3dcc0" stroke-width="2.4"/>`,
+  clothesdonation: `<path d="M6 21 H42 V45 H6 Z" fill="#43a047"/><path d="M6 21 Q6 13 14 13 H34 Q42 13 42 21 Z" fill="#2e7d32"/><path d="M13 21 H35" stroke="#1b3a1d" stroke-width="4"/><g class="nudge down"><path d="M18 3 L10 7 L13 13 L16 12 V20 H32 V12 L35 13 L38 7 L30 3 Q24 8 18 3 Z" fill="#42a5f5"/></g><path d="M24 41 Q13 34 17 29 Q21 26 24 30 Q27 26 31 29 Q35 34 24 41 Z" fill="#fff"/>`,
+  hazardous: `<path d="M9 9 H39 V42 H9 Z" fill="#fb8c00"/><path d="M7 8 H41 M7 43 H41" stroke="#e65100" stroke-width="4.4"/><path d="M24 12 L36.5 34 H11.5 Z" fill="#fff176" stroke="#263238" stroke-width="2.6"/><g class="beat soft"><path d="M24 19.5 V25" stroke="#263238" stroke-width="3.2"/><path d="M24 30 h.1" stroke="#263238" stroke-width="3.6"/></g>`,
+  fuel: `<path d="M7 7 Q7 4 10 4 H26 Q29 4 29 7 V42 H7 Z" fill="#e53935"/><path d="M11 9 H25 V20 H11 Z" fill="#e1f5fe"/><path d="M4 43.5 H32" stroke="#90a4ae" stroke-width="4"/><path d="M29 25 H33 Q36 25 36 29 V35 Q36 39 39.5 39 Q43 39 43 35 V17 L36 9" stroke="#90a4ae" stroke-width="3.2"/><path d="M37 14 L43 18 V24 H38 Z" fill="#cfd8dc"/><path class="beat soft" d="M18 24 Q24 31 24 34 A6 6 0 0 1 12 34 Q12 31 18 24 Z" fill="#ffca28"/>`,
+  vignette: `<path d="M4 38 Q5 9 13 8 Q24 5 35 8 Q43 9 44 38 Z" fill="#b3e5fc" stroke="#546e7a" stroke-width="3.6"/><path d="M12 32 L19 14" stroke="#fff" stroke-width="3"/><g class="beat soft"><path d="M23 13 H39 V33 H23 Z" fill="#ffca28" stroke="#fff" stroke-width="2.4"/><path d="M28 30 L30 17 M34 30 L32 17" stroke="#37474f" stroke-width="2.4"/><path d="M31 18 V20 M31 23 V25 M31 28 V30" stroke="#37474f" stroke-width="1.6"/></g><path d="M4 43 H44" stroke="#546e7a" stroke-width="3.6"/>`,
+  rentalcar: `<path d="M4 34 V26 Q5 23 10 22 L15 14 Q16 12 19 12 H29 Q32 12 34 15 L38 22 Q44 23 44 27 V34 Z" fill="#42a5f5"/><path d="M15 22 L18.5 16 H23 V22 Z M26 16 H30 L34 22 H26 Z" fill="#e1f5fe"/><circle cx="13" cy="35" r="5" fill="#37474f"/><circle cx="35" cy="35" r="5" fill="#37474f"/><g class="tilt"><circle cx="35" cy="9" r="5" stroke="#ffca28" stroke-width="3.6"/><path d="M31 13 L22 23 M25 20 L28 23" stroke="#ffca28" stroke-width="3.6"/></g>`,
+  invoice: `<path d="M9 3 H39 V44 L34 40 L29 44 L24 40 L19 44 L14 40 L9 44 Z" fill="#fafafa"/><path d="M14 10 H28 M14 16 H24 M14 22 H22" stroke="#90a4ae" stroke-width="2.6"/><path d="M34 10 h.1 M34 16 h.1" stroke="#90a4ae" stroke-width="3"/><g class="beat soft"><circle cx="30" cy="28" r="9" fill="#43a047"/><path d="M34 24 Q28 21 27 28 Q28 35 34 32 M24 26.5 H31 M24 29.5 H31" stroke="#fff" stroke-width="2"/></g>`,
+  contractend: `<path d="${paper}" fill="#fafafa"/><path d="M30 4 V12 H38 Z" fill="#cfd8dc"/><path d="M15 13 H24 M15 19 H33 M15 25 H25" stroke="#90a4ae" stroke-width="2.6"/><path d="M14 38 Q17 32 19 37 Q21 40 23 36" stroke="#1565c0" stroke-width="2.2"/><g class="beat soft"><circle cx="34" cy="34" r="10" fill="#e53935"/><path d="M30 30 L38 38 M38 30 L30 38" stroke="#fff" stroke-width="3.6"/></g>`,
+  voucher: `<g class="tilt"><path d="M3 12 H45 V20 A4.5 4.5 0 0 0 45 29 V37 H3 V29 A4.5 4.5 0 0 0 3 20 Z" fill="#ff7043"/><path d="M16 14 V35" stroke="#fff" stroke-width="2.2" stroke-dasharray="2.5 4"/><path d="M36 17 L25 32" stroke="#fff" stroke-width="3"/><circle cx="25.5" cy="19.5" r="3" stroke="#fff" stroke-width="2.6"/><circle cx="35.5" cy="29.5" r="3" stroke="#fff" stroke-width="2.6"/></g>`,
+  warranty: `<path d="M17 28 L11 45 L18 42 L22 47 L25 32 Z M31 28 L37 45 L30 42 L26 47 L23 32 Z" fill="#1e88e5"/><path class="beat soft" d="M24 2 L28.5 5 L34 4.5 L36 9.5 L41 12 L40 17.5 L42 22.5 L37.5 26 L36 31 L30.5 31.5 L26 35 L24 34 L22 35 L17.5 31.5 L12 31 L10.5 26 L6 22.5 L8 17.5 L7 12 L12 9.5 L14 4.5 L19.5 5 Z" fill="#ffca28"/><circle cx="24" cy="18.5" r="10.5" fill="#fff8e1"/><path d="M18.5 19 L22.5 23 L30 14.5" stroke="#43a047" stroke-width="4"/>`,
+  returns: `${parcelBox}<g class="drift"><path d="M17 23 L10 30 L17 37 V32.5 H27 Q32 32.5 32 38 H37 Q38 27.5 27 27.5 H17 Z" fill="#fff" stroke="#1e88e5" stroke-width="2.4"/></g>`,
+  donation: `<path d="M8 23 H40 V44 H8 Z" fill="#ef5350"/><path d="M5 18 H43 V25 H5 Z" fill="#c62828"/><path d="M17 21.5 H31" stroke="#4a1010" stroke-width="3"/><g class="nudge down"><circle cx="24" cy="10" r="7.5" fill="#ffca28" stroke="#f9a825" stroke-width="2"/><path d="M27 7 Q22 5 21.5 10 Q22 15 27 13 M19.5 10 H25" stroke="#8d6200" stroke-width="1.8"/></g><path d="M24 41 Q14 35 17.5 30 Q21 27.5 24 31 Q27 27.5 30.5 30 Q34 35 24 41 Z" fill="#fff"/>`,
+};
+
+return { default: main };
+})();
+modules['src/icons/special.js'] = (() => {
+const skin = '#f0b48a';
+const head = (x, y, r = 4.5, fill = skin) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#263238"/><circle cx="${x}" cy="${y}" r="${r * 0.42}" fill="#b0bec5"/>`;
+
+const main = {
+  colonoscopy: `<path d="M10 38 V15 Q10 8 17 9 Q21 12 25 9 Q31 6 36 10 Q40 14 37 20 Q41 26 37 32 Q34 38 26 36 Q23 38 23 45" stroke="#f48fb1" stroke-width="8.5"/><path d="M6.5 20 H9 M6.5 28 H9 M20 5.5 V8 M30 4 V7 M41 16 H38.5 M41.5 27 H39" stroke="#c2185b" stroke-width="2"/><path class="pulse" pathLength="100" d="M23 46 V41 Q23 36 28 36.5 Q36 37 37 30" stroke="#263238" stroke-width="2.8"/><circle class="glow" cx="37" cy="28" r="3" fill="#ffee58"/>`,
+  deworming: `<g class="drift"><path d="M7 31 Q11 20 17 28 Q23 36 28 27 Q31 21 36 22" stroke="#f48fb1" stroke-width="7"/><path d="M12 24 L13 29 M18 28 L15 31 M24 30 L26 34 M29 24 L32 28" stroke="#c2185b" stroke-width="1.8"/><path d="M36 20.5 h.1" stroke="#263238" stroke-width="2.6"/></g><circle cx="24" cy="24" r="20" stroke="#e53935" stroke-width="4"/><path d="M10 10 L38 38" stroke="#e53935" stroke-width="4"/>`,
+  period: `<path d="M5 9 H43 V43 H5 Z" fill="#fafafa"/><path d="M5 9 H43 V18 H5 Z" fill="#ec407a"/><path d="M14 5 V12 M34 5 V12" stroke="#cfd8dc" stroke-width="3.6"/><path d="M11 24 h.1 M11 31 h.1 M11 38 h.1 M37 24 h.1 M37 31 h.1 M37 38 h.1" stroke="#cfd8dc" stroke-width="4"/><path class="beat soft" d="M24 20 Q32 30 32 34 A8 8 0 0 1 16 34 Q16 30 24 20 Z" fill="#e53935"/><path d="M20 34 Q20 38 24 38.5" stroke="#ff8a80" stroke-width="2.2"/>`,
+  fertility: `<circle cx="29" cy="24" r="15" fill="#f8bbd0"/><circle cx="29" cy="24" r="15" stroke="#ec407a" stroke-width="3"/><path class="beat" d="M29 32 Q20 26 23 21 Q26 18.5 29 22 Q32 18.5 35 21 Q38 26 29 32 Z" fill="#ec407a"/><g class="nudge"><path d="M2 38 Q4 33 7 35 Q9 36 11 32" stroke="#e1f5fe" stroke-width="2.4"/><ellipse cx="13" cy="30" rx="3.6" ry="2.8" fill="#e1f5fe"/><path d="M2 16 Q4 11 6.5 14 Q8 16 9 17" stroke="#e1f5fe" stroke-width="2.4"/><ellipse cx="11" cy="18" rx="3.6" ry="2.8" fill="#e1f5fe"/></g>`,
+  supportgroup: `${head(24, 8, 5)}${head(8, 20, 5, '#c98a4b')}${head(40, 20, 5, '#f3dcc0')}<path d="M16 21 Q16 14 24 14 Q32 14 32 21 Z" fill="#42a5f5"/><path d="M2 37 Q1 26 8 26 Q15 27 14 37 Z" fill="#66bb6a"/><path d="M46 37 Q47 26 40 26 Q33 27 34 37 Z" fill="#ffa726"/><path class="beat" d="M24 42 Q13 34 17 27.5 Q21 24 24 29 Q27 24 31 27.5 Q35 34 24 42 Z" fill="#ec407a"/>`,
+  eyelashes: `<path d="M4 27 Q24 9 44 27 Q24 43 4 27 Z" fill="#fafafa"/><circle cx="24" cy="27" r="8" fill="#26a69a"/><circle cx="24" cy="27" r="3.8" fill="#263238"/><path d="M4 27 Q24 9 44 27" stroke="#ec407a" stroke-width="3.6"/><path class="nudge" d="M8 21 L2 14 M14 17 L10 7 M21 14.5 L19 4 M28 14.5 L30 4 M35 17 L39 7 M41 21 L46.5 14" stroke="#f8bbd0" stroke-width="3"/>`,
+  waxing: `<path d="M13 2 H33 Q34 18 31 27 Q30 33 36 37 L44 40 Q46 45 41 45 H17 Q14 42 16 35 Q19 27 15 16 Z" fill="${skin}"/><path d="M29 8 l3 2 M29 14 l3 2 M28 20 l3 2" stroke="#6d4c41" stroke-width="1.8"/><g class="nudge"><path d="M16 9 H27 V29 H18 Q20 22 16 12 Z" fill="#ffca28"/><path d="M27 29 H18 Q15 34 6 33 Q8 28 11 27 L16 26 Z" fill="#fff8e1"/><path d="M19 13 l2 -1.5 M23 17 l2 -1.5 M21 22 l2 -1.5" stroke="#8d5a00" stroke-width="1.6"/></g>`,
+  sunbed: `<path d="M3 20 Q5 5 20 4 H45 V11 H20 Q12 12 10 21 Z" fill="#78909c"/><path class="glow" d="M19 14.5 H43" stroke="#b388ff" stroke-width="4.4"/><path class="glow" d="M20 19 V22 M28 19 V22 M36 19 V22 M43 19 V22" stroke="#d1c4e9" stroke-width="2.6"/>${head(15, 29, 5, '#d08447')}<path d="M12.5 28 H17" stroke="#263238" stroke-width="3"/><path d="M23 31 H43" stroke="#d08447" stroke-width="6"/><path d="M29 31 H33" stroke="#ec407a" stroke-width="6.4"/><path d="M3 36 H45 V41 H3 Z" fill="#90a4ae"/><path d="M9 41 V45 M39 41 V45" stroke="#78909c" stroke-width="4"/>`,
+  dirndl: `<path d="M16 5 L19 17 H29 L32 5" stroke="#37474f" stroke-width="3.4"/><path d="M13 7 Q8 9 9 15 L16 15 L17 9 Z M35 7 Q40 9 39 15 L32 15 L31 9 Z" fill="#fafafa"/><path d="M16 12 Q24 16 32 12 L30 24 H18 Z" fill="#2e7d32"/><path d="M22 16 L26 19 M26 16 L22 19 M22 20 L26 23 M26 20 L22 23" stroke="#ffca28" stroke-width="1.5"/><g class="drift"><path d="M18 24 H30 L42 43 Q24 48 6 43 Z" fill="#c62828"/><path d="M20 24 H28 L33 42 Q24 44 15 42 Z" fill="#f8bbd0"/><path d="M28 25 L33 30 M28 25 L30 32" stroke="#ec407a" stroke-width="2.6"/></g>`,
+  shoemaker: `<path d="M4 25 Q11 28 17 19 L31 31 Q43 32 43 40 H4 Z" fill="#8d5a3b"/><path d="M4 40 H43 V44 H18 L15 42 V46 H4 Z" fill="#3e2723"/><path d="M19 24 L22 21 M23 27.5 L26 24.5" stroke="#f3dcc0" stroke-width="2.4"/><g class="tilt"><path d="M27 21 L40 7" stroke="#c98a4b" stroke-width="4"/><path d="M33 3 L45 13 L41 17 L30 7 Z" fill="#b0bec5"/></g>`,
+  padel: `<g class="tilt"><path d="M19 4 Q34 4 33 18 Q32 27 24 31 L22 33 L17 32 L15 28 Q5 22 6 14 Q8 4 19 4 Z" fill="#1e88e5" stroke="#0d47a1" stroke-width="2.6"/><path d="M15 11 h.1 M21 10 h.1 M27 13 h.1 M12 16 h.1 M18 16 h.1 M24 17 h.1 M15 21 h.1 M21 22 h.1 M27 20 h.1" stroke="#bbdefb" stroke-width="3"/><path d="M20 33 L23 44" stroke="#37474f" stroke-width="6"/></g><circle class="beat" cx="38" cy="33" r="6" fill="#d4e157"/><path d="M34 29.5 Q38 33 34.5 37.5" stroke="#fff" stroke-width="1.8"/>`,
+  sup: `${head(23, 8)}<path d="M23 13 V25 L18 36 M23 25 L28 36" stroke="#ff7043" stroke-width="5"/><path d="M23 15 L34 11 M23 17 L36 23" stroke="${skin}" stroke-width="3.4"/><path d="M33 4 L38 36" stroke="#c98a4b" stroke-width="3"/><path d="M36.5 34 L41 34 L41.5 42 L37 42 Z" fill="#ffca28"/><path d="M3 35 Q8 40 14 40 H36 Q40 40 43 36 L36 36 H14 Z" fill="#26c6da"/><path class="drift" d="M2 44 Q7 41 12 44 T22 44 T32 44 T42 44 T47 44" stroke="#42a5f5" stroke-width="3"/>`,
+  wrestling: `<ellipse cx="24" cy="41" rx="21" ry="5" fill="#ffca28"/><g class="drift">${head(17, 13, 5)}${head(31, 13, 5, '#c98a4b')}<path d="M15 20 L9 28 L13 41 M10 28 L5 40" stroke="#e53935" stroke-width="6"/><path d="M33 20 L39 28 L35 41 M38 28 L43 40" stroke="#1e88e5" stroke-width="6"/><path d="M16 21 L31 20" stroke="${skin}" stroke-width="4"/><path d="M32 24 L18 26" stroke="#c98a4b" stroke-width="4"/></g>`,
+  canyoning: `<path d="M2 3 H18 L15 14 L19 25 L14 35 L17 45 H2 Z" fill="#78909c"/><path d="M4 3 H11 L9 14 L12 25 L8 35 L10 45 H4 Z" fill="#4fc3f7"/><path class="dash" d="M7.5 5 V43" stroke="#e1f5fe" stroke-width="2" stroke-dasharray="7 6"/><g class="nudge down"><path d="M36 1 L33 25" stroke="#ffca28" stroke-width="2.6"/><path d="M34 26 L21 24 M34 28 L21 35" stroke="#37474f" stroke-width="4.4"/><path d="M39 16 L34 27" stroke="#ff7043" stroke-width="8"/><path d="M38 17 L35 11" stroke="${skin}" stroke-width="3.4"/>${head(42, 9, 4.6)}<path d="M37 9 Q37 3.5 42 3.5 Q47 3.5 47 9 Z" fill="#e53935"/></g><path d="M13 45 Q20 40 27 44 T46 43" stroke="#42a5f5" stroke-width="3.4"/>`,
+  bungee: `<path d="M2 7 H46" stroke="#78909c" stroke-width="5"/><path d="M8 7 V15 M40 7 V15 M2 15 H46" stroke="#78909c" stroke-width="2.4"/><g class="nudge down"><path d="M24 7 Q18 11 24 14 Q30 17 24 20 Q19 22 24 25" stroke="#ffca28" stroke-width="3"/><path d="M24 25 V35" stroke="#42a5f5" stroke-width="6"/><path d="M24 34 L14 39 M24 34 L34 39" stroke="${skin}" stroke-width="3.4"/>${head(24, 41, 4.5)}</g>`,
+  quad: `<path d="M10 22 Q14 18 22 21 L30 21 L34 16 Q42 18 43 26 L36 26 L31 32 H17 L13 26 H4 Q5 21 10 22 Z" fill="#e53935"/><path d="M11 18 Q17 16 24 19" stroke="#37474f" stroke-width="5"/><path d="M34 17 L31 9 L25 10" stroke="#90a4ae" stroke-width="3.4"/><path class="glow" d="M42 21 h.1" stroke="#fff176" stroke-width="4"/>${wheel(12, 35, 9)}${wheel(37, 35, 9)}`,
+  segway: `${head(20, 8)}<path d="M20 14 L18 26 L19 37" stroke="#42a5f5" stroke-width="6"/><path d="M20 17 L32 21" stroke="${skin}" stroke-width="3.6"/><path d="M29 20 H35 M33 20 L28 37" stroke="#546e7a" stroke-width="3.4"/><path d="M12 38 H32" stroke="#90a4ae" stroke-width="4"/>${wheel(23, 37, 8)}<path class="drift" d="M4 30 H9 M2 36 H9" stroke="#b0bec5" stroke-width="2.6"/>`,
+  krampus: `<path d="M13 15 Q3 13 6 2 Q10 9 18 9 Z M35 15 Q45 13 42 2 Q38 9 30 9 Z" fill="#d7ccc8" stroke="#8d6e63" stroke-width="1.6"/><path d="M8 20 L12 10 L18 12 L24 7 L30 12 L36 10 L40 20 L42 32 L36 33 L35 41 L29 39 L24 46 L19 39 L13 41 L12 33 L6 32 Z" fill="#4e342e"/><path d="M14 18 Q24 12 34 18 Q36 32 24 36 Q12 32 14 18 Z" fill="#b71c1c"/><g class="glow"><path d="M16.5 19 L22 22 L17.5 23.5 Z M31.5 19 L26 22 L30.5 23.5 Z" fill="#ffee58"/></g><path d="M17 27 Q24 31 31 27 Q30 33 24 33 Q18 33 17 27 Z" fill="#3e0b0b"/><path d="M19 28 L20.5 31 L22 28.8 Z M29 28 L27.5 31 L26 28.8 Z" fill="#fff"/><path class="wag" d="M22 32 H26 V41 Q24 44 22 41 Z" fill="#ff5252"/>`,
+  mosque: `<path d="M5 14 H11 V44 H5 Z M37 14 H43 V44 H37 Z" fill="#eceff1"/><path d="M4 14 L8 5 L12 14 Z M36 14 L40 5 L44 14 Z" fill="#26a69a"/><path d="M4 22 H12 M36 22 H44" stroke="#90a4ae" stroke-width="2.4"/><path d="M13 27 Q11 18 24 11 Q37 18 35 27 Z" fill="#26a69a"/><path d="M13 27 H35 V44 H13 Z" fill="#fafafa"/><path d="M19 44 V36 Q19 32 24 29 Q29 32 29 36 V44 Z" fill="#00695c"/><path class="glow" d="M26 2 A4 4 0 1 0 27.5 8 A3.5 3.5 0 0 1 26 2 Z" fill="#ffca28"/>`,
+  confession: `<path d="M4 9 L24 3 L44 9 V45 H4 Z" fill="#8d5a3b"/><path d="M8 15 H22 V41 H8 Z M26 15 H40 V41 H26 Z" fill="#4e342e"/><path d="M24 4 V11 M21.5 6.5 H26.5" stroke="#ffca28" stroke-width="2.2"/>${head(15, 24, 4)}<path d="M9 41 Q9 29 15 29 Q21 29 21 41 Z" fill="#212121"/><path d="M13 30.5 H17" stroke="#fff" stroke-width="2.4"/>${head(33, 27, 4, '#c98a4b')}<path d="M27 41 Q27 32 33 32 Q39 32 39 41 Z" fill="#42a5f5"/><path d="M24 15 V41" stroke="#8d5a3b" stroke-width="4"/><path class="glow" d="M24 20 h.1 M24 25 h.1 M24 30 h.1" stroke="#ffe082" stroke-width="2.6"/>`,
+  ashcross: `<path d="M10 20 Q10 6 24 6 Q38 6 38 20 V29 Q37 44 24 45 Q11 44 10 29 Z" fill="${skin}"/><path d="M9 21 Q7 3 24 3 Q41 3 39 21 Q36 11 24 10 Q12 11 9 21 Z" fill="#5d4037"/><path class="beat soft" d="M24 12.5 V24 M20 16.5 H28" stroke="#424242" stroke-width="3.6"/><path d="M14 28 Q17 30.5 20 28 M28 28 Q31 30.5 34 28" stroke="#5d4037" stroke-width="2.2"/><path d="M20.5 38 H27.5" stroke="#a1583a" stroke-width="2.4"/>`,
+  fasting: `<circle cx="24" cy="25" r="15" fill="#fafafa"/><circle cx="24" cy="25" r="10" stroke="#cfd8dc" stroke-width="2.4"/><path d="M4 7 V14 Q4 18 6 18 V42 M8 7 V14 Q8 18 6 18 M44 42 V7 Q39 11 40 26 H44" stroke="#b0bec5" stroke-width="2.6"/><path d="M24 25 V18 M24 25 L29 28" stroke="#fb8c00" stroke-width="3.2"/><circle class="beat soft" cx="24" cy="25" r="2" fill="#e65100"/>`,
+  gravestone: `<path d="M12 41 V17 Q12 5 24 5 Q36 5 36 17 V41 Z" fill="#90a4ae"/><path d="M24 12 V26 M18.5 17 H29.5" stroke="#455a64" stroke-width="3.6"/><path d="M18 32 H30" stroke="#607d8b" stroke-width="2.4"/><path d="M3 41 Q24 36 45 41 V45 H3 Z" fill="#558b2f"/><path d="M8 40 V34 M40 40 V34" stroke="#66bb6a" stroke-width="2.6"/><circle cx="8" cy="32" r="3.6" fill="#ec407a"/><circle cx="40" cy="32" r="3.6" fill="#ffca28"/>`,
+  bouncycastle: `<path d="M11 19 H37 V38 H11 Z" fill="#ffca28"/><path d="M15 21 V34 M21 23 V34 M27 23 V34 M33 21 V34" stroke="#ffa000" stroke-width="2"/><g class="bounce small">${head(24, 7, 4.6)}<path d="M24 13 V20" stroke="#66bb6a" stroke-width="6"/><path d="M23 14 L16 8 M25 14 L32 8" stroke="${skin}" stroke-width="3.2"/><path d="M23 22 L18 26 M25 22 L30 26" stroke="#1e88e5" stroke-width="3.8"/></g><path d="M7.5 36 V17 M40.5 36 V17" stroke="#42a5f5" stroke-width="9"/><path d="M1.5 14 L7.5 3 L13.5 14 Z M34.5 14 L40.5 3 L46.5 14 Z" fill="#ec407a"/><path d="M7 38 H41" stroke="#e53935" stroke-width="10"/><path d="M8 38 H40" stroke="#ffca28" stroke-width="2.6" stroke-dasharray=".1 6.3"/>`,
+  modelmaking: `<path d="M4 6 H44 M4 6 V42 M44 6 V42 M4 42 H44" stroke="#78909c" stroke-width="3.6"/><path d="M24 6 V12 M24 36 V42 M4 23 H9 M39 23 H44" stroke="#78909c" stroke-width="2.6"/><g class="beat soft"><path d="M24 10 Q28 14 27 20 L40 25 V29 L27 27 L26 34 L31 37 V39 H17 V37 L22 34 L21 27 L8 29 V25 L21 20 Q20 14 24 10 Z" fill="#66bb6a"/><path d="M24 15 V18" stroke="#e1f5fe" stroke-width="3.4"/></g><path d="M13 26 h.1 M35 26 h.1" stroke="#e53935" stroke-width="3.6"/>`,
+  drone: `<g class="bounce small"><path d="M9 14 L20 23 M39 14 L28 23 M9 34 L20 27 M39 34 L28 27" stroke="#90a4ae" stroke-width="3.6"/><path d="M16 19 H32 V31 H16 Z" fill="#eceff1" stroke="#546e7a" stroke-width="2.4"/><circle cx="24" cy="25" r="3.8" fill="#263238"/><path d="M24 25 h.1" stroke="#4fc3f7" stroke-width="2.6"/><g class="glow"><ellipse cx="9" cy="13" rx="8" ry="3" fill="#4fc3f7"/><ellipse cx="39" cy="13" rx="8" ry="3" fill="#4fc3f7"/><ellipse cx="9" cy="35" rx="8" ry="3" fill="#4fc3f7"/><ellipse cx="39" cy="35" rx="8" ry="3" fill="#4fc3f7"/></g><path d="M9 13 h.1 M39 13 h.1 M9 35 h.1 M39 35 h.1" stroke="#37474f" stroke-width="4"/></g>`,
+  diary: `<path d="M9 5 H37 Q40 5 40 8 V41 Q40 44 37 44 H9 Z" fill="#ab47bc"/><path d="M9 5 V44" stroke="#6a1b9a" stroke-width="5"/><path d="M24 23 Q15 17 18.5 12.5 Q21.5 10 24 13.5 Q26.5 10 29.5 12.5 Q33 17 24 23 Z" fill="#f8bbd0"/><path d="M32 29 H44 V38 H32 Z" fill="#ffca28"/><path d="M35 29 V26.5 Q35 23.5 38 23.5 Q41 23.5 41 26.5 V29" stroke="#ffca28" stroke-width="2.4"/><path d="M38 33 V35" stroke="#8d6200" stroke-width="2.4"/><g class="write"><path d="M15 38 L27 28" stroke="#4fc3f7" stroke-width="3.6"/><path d="M14 39 h.1" stroke="#263238" stroke-width="2.6"/></g>`,
+  kebab: `<g class="tilt"><path d="M9 17 Q12 9 18 13 Q22 6 27 12 Q34 7 37 14 Q42 16 40 22 L10 24 Z" fill="#7cb342"/><path d="M11 18 Q17 13 21 18 Q27 13 31 18 Q36 14 39 20 L36 28 H12 Z" fill="#8d5a3b"/><path d="M15 14 h.1 M33 12 h.1" stroke="#ef5350" stroke-width="7"/><path d="M14 20 Q20 16 25 20 T37 20" stroke="#fff8e1" stroke-width="3"/><path d="M6 21 Q24 27 42 21 Q42 43 24 45 Q6 43 6 21 Z" fill="#e8b974"/><path d="M14 31 h.1 M21 35 h.1 M29 32 h.1 M35 35 h.1 M25 40 h.1" stroke="#b9814f" stroke-width="3"/></g>`,
+  update: `<path d="M4 6 H44 V34 H4 Z" fill="#e1f5fe" stroke="#546e7a" stroke-width="4"/><path d="M24 35 V42 M14 43 H34" stroke="#546e7a" stroke-width="4"/><g class="nudge down"><path d="M24 10 V22 M18 17 L24 23 L30 17" stroke="#1e88e5" stroke-width="4"/></g><path d="M13 29 H35" stroke="#b0bec5" stroke-width="3"/><path d="M13 29 H27" stroke="#43a047" stroke-width="3"/>`,
+  alarmsystem: `<path d="M12 28 V20 Q12 9 24 9 Q36 9 36 20 V28 Z" fill="#e53935"/><path d="M18 24 V20 Q18 15 23 14.5" stroke="#ff8a80" stroke-width="3"/><path class="glow" d="M24 1.5 V4 M7 7 L9.5 9.5 M41 7 L38.5 9.5 M2 20 H6 M42 20 H46" stroke="#ffca28" stroke-width="3"/><path d="M6 28 H42 V44 H6 Z" fill="#546e7a"/><path d="M19 36 V34 Q19 31 24 31 Q29 31 29 34 V36" stroke="#eceff1" stroke-width="2.4"/><path d="M17 35.5 H31 V42 H17 Z" fill="#eceff1"/>`,
+  flood: `<path d="M9 21 L24 7 L39 21 V38 H9 Z" fill="#fff3e0"/><path d="M5 22 L24 5 L43 22" stroke="#e53935" stroke-width="4.6"/><path d="M20 22 H28 V32 H20 Z" fill="#8d5a3b"/><path d="M2 32 Q8 27 14 32 T26 32 T38 32 T47 31 V46 H2 Z" fill="#1e88e5"/><path class="drift" d="M4 39 Q9 35 14 39 T24 39 T34 39 T44 39" stroke="#90caf9" stroke-width="2.8"/>`,
+  blasting: `<path d="M8 23 H15 V43 H8 Z M18 23 H25 V43 H18 Z M28 23 H35 V43 H28 Z" fill="#e53935" stroke="#e53935" stroke-width="2"/><path d="M6 33 H37" stroke="#ffca28" stroke-width="5"/><path d="M21.5 22 Q21 12 29 13 Q36 14 38 9" stroke="#d7ccc8" stroke-width="2.8"/><path class="flame" d="M39 1 L41 6 L46 5 L43 9.5 L46 14 L40.5 12.5 L38 17 L36.5 12 L31.5 11 L36 8 L35 3 L38.5 5.5 Z"/>`,
+};
+
+return { default: main };
+})();
 modules['src/icons/flags.js'] = (() => {
 /* Country flags on a pole, "flag-" + ISO code. Coats of arms are left out or simplified, 34 x 24 units are enough for the colours only. */
 const X = 11, Y = 7, W = 34, H = 24;
@@ -742,9 +811,11 @@ const { default: office } = modules['src/icons/office.js'];
 const { default: body } = modules['src/icons/body.js'];
 const { default: play } = modules['src/icons/play.js'];
 const { default: seasons } = modules['src/icons/seasons.js'];
+const { default: chores } = modules['src/icons/chores.js'];
+const { default: special } = modules['src/icons/special.js'];
 const { default: flags } = modules['src/icons/flags.js'];
 
-const GROUPS = { basics, sport, travel, home, fun, life, holidays, animals, food, everyday, vehicles, sport2, house, office, body, play, seasons, flags };
+const GROUPS = { basics, sport, travel, home, fun, life, holidays, animals, food, everyday, vehicles, sport2, house, office, body, play, seasons, chores, special, flags };
 const ICONS = Object.freeze(Object.assign({}, ...Object.values(GROUPS)));
 
 return { GROUPS, ICONS };
@@ -876,7 +947,7 @@ nails: nagelstudio, nägel*, maniküre, nagel*, gelnägel
 tattoo: tattoo*, tätowier*, piercing*
 yoga: yoga*, pilates*, meditation*, qigong, tai chi, stretching
 sauna: sauna*, dampfbad, infrarotkabine
-paw: tierarzt*, tierärztin, tierklinik*, haustier*, wurmkur, kastration
+paw: tierarzt*, tierärztin, tierklinik*, haustier*, kastration
 dog: hund*, hundeschule*, gassi*, welpe*, *hund
 cat: katze*, kater, kätzchen, *katze
 horse: pferd*, reiten*, reitstunde*, reitkurs, reitunterricht, ponyreiten, pony*, reitstall, voltigieren
@@ -1024,7 +1095,7 @@ key: schlüssel*, schlüsselübergabe, wohnungsübergabe, hausübergabe, schlüs
 mower: rasen*, rasenmähen, mähen, mähroboter
 watering: gießen, blumen gießen, bewässerung*
 radiator: heizung*, heizungswartung, heizkörper*, thermenwartung, kundendienst heizung
-parcel: paket*, dhl, päckchen, retoure*
+parcel: paket*, dhl, päckchen
 mail: post, brief, briefe, briefwahl, postamt, einschreiben
 sofa: sofa*, couch*, möbel*, möbelhaus, fernsehabend sofa
 lamp: lampe*, leuchte*, licht, beleuchtung
@@ -1051,7 +1122,7 @@ shovel: umgraben, spaten*, spatenstich
 wheelbarrow: schubkarre*, erde holen, gartenarbeit*, gartenbau
 plant: pflanzen, umtopfen, zimmerpflanze*, gärtnerei, pflanzenmarkt, pflanzentausch
 cactus: kaktus*, kakteen*
-planting: baum pflanzen, bäume*, baumpflege*, obstbaum*, baumschnitt, hecke*, heckenschnitt
+planting: baum pflanzen, bäume*, baumpflege*, obstbaum*, hecke*, heckenschnitt
 solar: solar*, photovoltaik*, pv anlage, balkonkraftwerk
 battery: batterie*, batterien wechseln, akku*
 windmill: windrad*, windmühle*, windpark
@@ -1126,7 +1197,7 @@ pancakes: pfannkuchen*, palatschinken*, kaiserschmarrn*
 waffle: waffel*
 fondue: fondue*
 shopping: einkauf*, *einkauf, einkaufen, shopping*, supermarkt*, markt, *markt, wochenmarkt*, bummeln, hofer, spar, lidl, aldi
-money: geld*, bank, banktermin, bankberater*, steuer*, steuerberater*, steuererklärung, rechnung*, überweisung, miete*, krypto*, versicherung*, kredit*, finanzamt, crypto, liquidität
+money: geld*, bank, banktermin, bankberater*, steuer*, steuerberater*, steuererklärung, überweisung, miete*, krypto*, versicherung*, kredit*, finanzamt, crypto, liquidität
 salary: gehalt*, lohn*, lohnverhandlung*, gehaltsgespräch*, zahltag, gehaltserhöhung
 piggybank: weltspartag*, sparen, sparschwein, sparbuch, bausparer*, taschengeld*
 fleamarket: flohmarkt*, *flohmarkt, tauschbörse, basar*, bazar, trödelmarkt, kleidertausch, kinderkleiderbasar
@@ -1211,7 +1282,7 @@ piechart: statistik*, auswertung*, umfrage*
 handshake: vertrag*, verhandlung*, vorstellungsgespräch*, bewerbungsgespräch*, kundentermin*, kunden*, geschäftsessen, unterzeichnung
 team: team*, teambuilding*, teamsitzung, betriebsausflug, betriebsversammlung, firmenfeier*, workshop*, generalversammlung*, jahreshauptversammlung, versammlung*, *versammlung
 idcard: ausweis*, personalausweis*, id austria, mitgliedsausweis, handysignatur
-server: server*, backup*, updates, wartungsfenster
+server: server*, backup*, wartungsfenster
 code: programmier*, coding*, hackathon*, sprint*, deploy*, coder dojo, informatik*
 laptop: computer*, laptop*, pc, homeoffice*, home office, webinar*, online kurs, edv*, it*
 smartphone: handy*, smartphone*, sim karte, handyvertrag, iphone*
@@ -1273,7 +1344,7 @@ sunrise: sonnenaufgang*, sonnenuntergang*, frühschicht*, sommersonnenwende
 moon: übernacht*, schlafen, vollmond*, neumond, nachtdienst*, nachtschicht*, pyjamaparty, *übernachtung, lange nacht*, bettgehzeit
 tree: weihnacht*, christtag, heiliger abend, heilig abend, heiligabend, stefanitag, stephanstag, stefanstag, christbaum*, zweiter weihnachtstag, weihnachtsfeier*, *weihnachtsfeier, weihnachten
 wreath: advent*, adventkranz*, adventskranz*, erster advent
-santa: nikolaus*, nikolo*, krampus*, weihnachtsmann, klausabend, samichlaus
+santa: nikolaus*, nikolo*, weihnachtsmann, klausabend, samichlaus
 candycane: zuckerstange*
 gingerbread: lebkuchen*
 sleigh: pferdeschlitten*, schlittenfahrt*, kutschenfahrt
@@ -1340,8 +1411,78 @@ flag-cn: china, chinareise, peking, shanghai
 flag-in: indien*, holi
 flag-th: thailand*, bangkok, phuket
 flag-jm: jamaika*, reggae*
+raisedbed: hochbeet*, gemüsebeet*, beet anlegen, beete*
+weeds: unkraut*, jäten, unkraut jäten, löwenzahn*
+pruning: baumschnitt*, baum schneiden, bäume schneiden, obstbaumschnitt*, obstbäume schneiden, rosen schneiden, rosenschnitt, rebschnitt, sträucher schneiden, strauchschnitt
+descale: entkalk*, kaffeemaschine entkalken, wasserkocher entkalken
+filter: filter, filterwechsel*, filter wechseln, filter tauschen, filter reinigen, luftfilter*, wasserfilter*, pollenfilter*, lüftungsfilter*
+curtains: vorhang, vorhänge*, gardine*, vorhänge waschen, rollo, rollos
+carpet: teppich*, teppichreinigung
+clothesdonation: altkleider*, kleidersammlung*, kleiderspende*, kleidercontainer*
+hazardous: problemstoff*, sondermüll*, schadstoff*, giftmüll*, altöl, problemmüll
+fuel: tanken, volltanken, auto tanken, tankstelle*, benzin, diesel
+vignette: vignette*, autobahnvignette, maut, mautvignette
+rentalcar: mietauto*, mietwagen*, leihwagen*, leihauto*, carsharing
+invoice: rechnung*, *rechnung, zahlung fällig
+contractend: kündigung*, kündigen, *kündigung, abo kündigen, vertrag kündigen, vertragsende, abo läuft ab, vertrag läuft aus
+voucher: gutschein*, *gutschein, gutschein einlösen, rabatt*
+warranty: garantie*, *garantie, gewährleistung*
+returns: rücksendung*, retoure*, zurückschicken, rückgabefrist, umtausch*
+donation: spende, spenden, spendenaktion*, spendenlauf, sammelaktion
+blood: blut spenden
+colonoscopy: darmspiegelung*, koloskopie*, magenspiegelung*, gastroskopie*, darmkrebsvorsorge
+deworming: entwurm*, wurmkur*, wurmtablette*
+period: periode, menstruation*, regelblutung, zyklus
+fertility: eisprung*, kinderwunsch*, fruchtbare tage, ivf
+supportgroup: selbsthilfe*, anonyme alkoholiker, trauergruppe*
+eyelashes: wimpern*, lashes, wimpernverlängerung, wimpernlifting
+waxing: waxing*, sugaring, enthaarung*, haarentfernung*, epilieren
+sunbed: solarium*, sonnenstudio*, sonnenbank
+dirndl: dirndl*, tracht*, lederhose*
+shoemaker: schuster, schuhmacher*, schuhe reparieren, neue sohlen
+padel: padel*, squash*
+sup: stand up paddling, stand up paddle*, stand up paddeln, sup, sup tour
+wrestling: ringen, ringer*, ringkampf*, wrestling*
+canyoning: canyoning*, schluchting*
+bungee: bungee*, bungy*
+quad: quad, quadtour*, quad fahren
+segway: segway*, e scooter tour
+krampus: krampus*, perchten*, tuifl*
+mosque: moschee*, freitagsgebet*
+confession: beichte*, beichtgespräch
+ashcross: aschermittwoch*, aschenkreuz
+fasting: fasten, fastenzeit*, heilfasten, fastenkur, intervallfasten, fastentag
+gravestone: friedhof*, grab, grabpflege*, gräber*, gräbersegnung, grabstein*
+bouncycastle: hüpfburg*, springburg*
+modelmaking: modellbau*, modelleisenbahn*, modellflug*, modell bauen
+drone: drohne*, drohne fliegen, drohnenflug*
+diary: tagebuch*
+kebab: döner*, dönerstag, kebab*, kebap*, dürüm*, falafel*, gyros*
+update: softwareupdate*, software update*, firmware*, systemupdate*, updates
+alarmsystem: alarmanlage*, einbruchschutz*
+flood: hochwasser*, überschwemmung*
+blasting: sprengung*, *sprengung, bombenentschärfung*
+swim: *schwimmen
+health: kardiolog*, herz ultraschall, belastungs ekg, ekg
+dumbbell: zumba*, aerobic*, bauch beine po
+lantern: martinsumzug*, martinssingen
+cow: alpabtrieb*, viehschau*
+motorbike: motocross*, enduro*
+briefcase: praktikum*, *praktikum, lehrstelle*, lehrbeginn, ausbildungsbeginn
+blackboard: vorlesung*, *vorlesung, uni vorlesung, hörsaal*
+graduation: bachelorarbeit*, masterarbeit*, diplomarbeit*
+grandma: senioren*
+fleamarket: *basar
+ring: juwelier*, goldschmied*
+ballot: volksbegehren*
+cleaning: ausmisten, keller ausmisten, entrümpel*
+presentation: infoabend*, informationsabend*
 `,
   weak: `
+update: update
+water: trinken
+bed: ausschlafen
+school: *betreuung
 parcel: lieferung*, *lieferung, zustellung, liefertermin*
 ball: vs, spiel gegen
 house: besuch*, *besuch, treffen, haus, zuhause, daheim, hausverwaltung, eigentümer*, miteigentümer*
@@ -1500,7 +1641,7 @@ tabletennis: table tennis, ping pong, pingpong
 badminton: badminton*
 boxing: boxing*, boxing match, kickboxing*
 archery: archery*
-surfing: surf*, surf lesson, windsurf*, paddle board*
+surfing: surf*, surf lesson, windsurf*
 diving: diving*, scuba*, snorkel*, dive course
 curling: curling*
 rollerskate: roller skat*, rollerskat*, inline skating, roller disco
@@ -1674,7 +1815,7 @@ pancakes: pancake*, shrove tuesday
 waffle: waffle*
 fondue: fondue*
 shopping: shopping*, grocer*, groceries, supermarket*, market, farmers market, black friday, mall
-money: bank, bank*, tax*, tax return, accountant*, insurance*, mortgage*, rent due, pay rent, invoice*, crypto*, bill*, loan*
+money: bank, bank*, tax*, tax return, accountant*, insurance*, mortgage*, rent due, pay rent, crypto*, loan*
 salary: salary*, payday, pay day, wage*, pay rise, payroll
 piggybank: savings*, piggy bank, pocket money, allowance
 fleamarket: flea market*, yard sale*, garage sale*, car boot sale, jumble sale, thrift*
@@ -1888,8 +2029,71 @@ flag-cn: china, china trip, beijing, shanghai
 flag-in: india, india trip, holi
 flag-th: thailand*, bangkok, phuket
 flag-jm: jamaica*, reggae*
+raisedbed: raised bed*, vegetable bed*, garden bed*
+weeds: weeding, weeds, pull weeds
+pruning: prune, pruning*, prune trees, prune roses, trim tree*, tree trimming
+descale: descal*, descale coffee machine, descale kettle
+filter: filter, filters, change filter*, filter change*, replace filter*, air filter*, water filter*
+curtains: curtains, hang curtains
+carpet: carpet*, rug, rugs, carpet cleaning
+clothesdonation: clothes donation*, donate clothes, clothing drive*, old clothes
+hazardous: hazardous waste*, household chemicals, toxic waste
+fuel: refuel*, fuel, gas station, petrol*, fill up the car, get gas
+vignette: vignette*, toll, toll sticker, road toll
+rentalcar: rental car*, car rental*, rent a car, hire car*, car hire
+invoice: invoice*, bill, bills, *bills, electricity bill, phone bill, pay bill*
+contractend: cancel subscription*, cancel contract, cancel membership, contract ends, contract end, subscription ends, notice period
+voucher: voucher*, gift card*, coupon*, gift voucher*
+warranty: warranty*, warranty expires, guarantee*
+returns: return package, return parcel, return order, returns, return deadline, send back
+donation: donation*, donate, fundraising*
+blood: donating blood
+colonoscopy: colonoscop*, endoscop*, gastroscop*
+deworming: deworm*, worming, flea and worm treatment
+period: period, menstrua*, period starts, period due
+fertility: ovulation*, fertility*, fertile window, ivf
+supportgroup: support group*, alcoholics anonymous, grief group
+eyelashes: eyelash*, lashes, lash lift, lash extensions, lash appointment
+waxing: waxing*, sugaring, hair removal, bikini wax
+sunbed: tanning*, sunbed*, solarium*, spray tan
+dirndl: dirndl*, lederhosen, folk costume
+shoemaker: shoemaker*, cobbler*, shoe repair*
+padel: padel*, squash
+sup: stand up paddl*, paddleboard*, paddle board*, sup
+wrestling: wrestl*
+canyoning: canyoning*, canyoneering
+bungee: bungee*, bungy*
+quad: quad bike*, quad biking, atv, quad tour
+segway: segway*
+krampus: krampus*
+mosque: mosque*, friday prayer*, jumuah
+confession: confession, go to confession
+ashcross: ash wednesday
+fasting: fasting*, fast day, intermittent fasting
+gravestone: cemetery*, graveyard*, grave, visit grave, headstone*
+bouncycastle: bouncy castle*, bounce house*, inflatable castle
+modelmaking: model building, model railway, model train*, model kit*, scale model*
+drone: drone, drones, drone flight*, fly drone, fly the drone
+diary: diary, journaling, write journal
+kebab: kebab*, doner*, gyros, shawarma*, falafel*
+update: software update*, system update*, firmware*, updates
+alarmsystem: alarm system*, burglar alarm*, security system*
+flood: flood*, flooding
+blasting: blasting, demolition*, controlled explosion
+health: cardiolog*, ecg, ekg
+dumbbell: zumba*, aerobics
+motorbike: motocross*, enduro*
+briefcase: internship*, apprenticeship*
+blackboard: university lecture
+graduation: bachelor thesis, master thesis, thesis*
+grandma: senior citizens*, seniors
+ring: jeweler*, jeweller*
+cleaning: declutter*, clear out*
+presentation: info evening*, information evening*
 `,
   weak: `
+update: update
+bed: sleep in, lie in
 parcel: delivery*, deliveries
 house: visit*, home, visitors, guests, house, homeowners association, landlord*
 mom: mom, mum, mother, mommy, mummy
@@ -1917,7 +2121,7 @@ return { default: main };
 modules['src/words/emoji.js'] = (() => {
 /* Emoji in a title decide first. National flags are not listed, they are read from their two letters. */
 const main = {
-  cake: '🎂', party: '🥳🎉', candle: '🖤🪦⚰', ring: '💍💒', heart: '❤💕💖💘', baby: '👶', tree: '🎄', santa: '🎅🤶', egg: '🥚🐣', pumpkin: '🎃', firework: '🎆🎇',
+  cake: '🎂', party: '🥳🎉', candle: '🖤⚰', ring: '💍💒', heart: '❤💕💖💘', baby: '👶', tree: '🎄', santa: '🎅🤶', egg: '🥚🐣', pumpkin: '🎃', firework: '🎆🎇',
   gift: '🎁', balloon: '🎈', graduation: '🎓', tooth: '🦷', hospital: '🏥', doctor: '👨‍⚕👩‍⚕🩺', pill: '💊', syringe: '💉', scissors: '💇✂', nails: '💅', massage: '💆', yoga: '🧘',
   plane: '✈🛫🛬', train: '🚆🚂🚄', bus: '🚌', car: '🚗🚙', ship: '🚢⛴', beach: '🏖🏝', palm: '🌴', tent: '⛺🏕', mountain: '⛰🏔', bed: '🛏🏨', suitcase: '🧳',
   soccer: '⚽', basketball: '🏀', football: '🏈🏉', baseball: '⚾', tennis: '🎾', volleyball: '🏐', dumbbell: '🏋', run: '🏃', swim: '🏊', bike: '🚴🚲', ski: '⛷🎿', snowboard: '🏂', skate: '⛸',
@@ -1928,6 +2132,7 @@ const main = {
   bin: '🗑', recycling: '♻', cleaning: '🧹🧽', laundry: '🧺', tools: '🛠🔨', repair: '🔧', key: '🔑', parcel: '📦', mail: '✉📬', truck: '🚚', house: '🏠🏡', garage: '🅿',
   sun: '☀🌞', rain: '🌧', snowflake: '❄', winter: '⛄☃', rainbow: '🌈', moon: '🌙🌕', thunderstorm: '⛈', flower: '🌸🌼💐', tulip: '🌷', rose: '🌹', sunflower: '🌻', leaf: '🍂🍁', clover: '🍀',
   church: '⛪', rocket: '🚀', fire: '🔥', umbrella: '☔☂', police: '🚓', firetruck: '🚒', ambulance: '🚑', ballot: '🗳', scales: '⚖', idea: '💡', clock: '⏰',
+  gravestone: '🪦', fuel: '⛽', mosque: '🕌', kebab: '🥙', krampus: '👹', wrestling: '🤼', invoice: '🧾', blasting: '🧨💣',
 };
 
 return { default: main };

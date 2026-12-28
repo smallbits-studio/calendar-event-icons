@@ -1,6 +1,6 @@
 /* Emoji in a title decide first. National flags are not listed, they are read from their two letters. */
 export default {
-  cake: '🎂', party: '🥳🎉', candle: '🖤🪦⚰', ring: '💍💒', heart: '❤💕💖💘', baby: '👶', tree: '🎄', santa: '🎅🤶', egg: '🥚🐣', pumpkin: '🎃', firework: '🎆🎇',
+  cake: '🎂', party: '🥳🎉', candle: '🖤⚰', ring: '💍💒', heart: '❤💕💖💘', baby: '👶', tree: '🎄', santa: '🎅🤶', egg: '🥚🐣', pumpkin: '🎃', firework: '🎆🎇',
   gift: '🎁', balloon: '🎈', graduation: '🎓', tooth: '🦷', hospital: '🏥', doctor: '👨‍⚕👩‍⚕🩺', pill: '💊', syringe: '💉', scissors: '💇✂', nails: '💅', massage: '💆', yoga: '🧘',
   plane: '✈🛫🛬', train: '🚆🚂🚄', bus: '🚌', car: '🚗🚙', ship: '🚢⛴', beach: '🏖🏝', palm: '🌴', tent: '⛺🏕', mountain: '⛰🏔', bed: '🛏🏨', suitcase: '🧳',
   soccer: '⚽', basketball: '🏀', football: '🏈🏉', baseball: '⚾', tennis: '🎾', volleyball: '🏐', dumbbell: '🏋', run: '🏃', swim: '🏊', bike: '🚴🚲', ski: '⛷🎿', snowboard: '🏂', skate: '⛸',
@@ -11,4 +11,5 @@ export default {
   bin: '🗑', recycling: '♻', cleaning: '🧹🧽', laundry: '🧺', tools: '🛠🔨', repair: '🔧', key: '🔑', parcel: '📦', mail: '✉📬', truck: '🚚', house: '🏠🏡', garage: '🅿',
   sun: '☀🌞', rain: '🌧', snowflake: '❄', winter: '⛄☃', rainbow: '🌈', moon: '🌙🌕', thunderstorm: '⛈', flower: '🌸🌼💐', tulip: '🌷', rose: '🌹', sunflower: '🌻', leaf: '🍂🍁', clover: '🍀',
   church: '⛪', rocket: '🚀', fire: '🔥', umbrella: '☔☂', police: '🚓', firetruck: '🚒', ambulance: '🚑', ballot: '🗳', scales: '⚖', idea: '💡', clock: '⏰',
+  gravestone: '🪦', fuel: '⛽', mosque: '🕌', kebab: '🥙', krampus: '👹', wrestling: '🤼', invoice: '🧾', blasting: '🧨💣',
 };

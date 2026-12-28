@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="cei-icon" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.cei-flame { fill: #ffb300; } .cei-pulse { stroke-dasharray: 100; }
+.cei-flame { animation: cei-flick 1.1s ease-in-out infinite; }
+.cei-glow { animation: cei-flick 3s ease-in-out infinite; }
+.cei-tilt { animation: cei-tilt 3.4s ease-in-out infinite; transform-origin: 24px 24px; }
+.cei-wag { animation: cei-tilt 2.2s ease-in-out infinite; transform-origin: 24px 20px; }
+.cei-beat { animation: cei-beat 2s ease-in-out infinite; transform-origin: 24px 30px; }
+.cei-turn { animation: cei-turn 9s linear infinite; transform-origin: 24px 24px; }
+.cei-bounce { animation: cei-bounce 1.2s cubic-bezier(.4, 0, .6, 1) infinite; }
+.cei-wave { animation: cei-wave 2.4s ease-in-out infinite alternate; }
+.cei-drift { animation: cei-drift 2.8s ease-in-out infinite alternate; }
+.cei-nudge { animation: cei-nudge 2.6s ease-in-out infinite; }
+.cei-drop { animation: cei-drop 1.8s ease-in infinite; }
+.cei-lid { animation: cei-lid 4s ease-in-out infinite; transform-origin: 38px 14px; }
+.cei-write { animation: cei-write 2.4s ease-in-out infinite; }
+.cei-pulse { animation: cei-pulse 2.6s linear infinite; }
+.cei-dash { animation: cei-dash 2.4s linear infinite; }
+.cei-snip { animation: cei-snip 1.8s ease-in-out infinite; transform-origin: 24px 23px; }
+.cei-bounce.cei-small { animation-name: cei-hop; }
+.cei-beat.cei-soft { animation-name: cei-soft; }
+.cei-nudge.cei-down { animation-name: cei-down; }
+.cei-lid.cei-flat { animation-name: cei-lift; }
+.cei-turn.cei-low { transform-origin: 24px 28.5px; }
+.cei-turn.cei-high { transform-origin: 24px 22px; }
+.cei-turn.cei-hub { transform-origin: 24px 17px; }
+.cei-turn.cei-mid { transform-origin: 24px 26px; }
+.cei-snip.cei-b { animation-name: cei-snipb; }
+@keyframes cei-flick { 50% { opacity: .55; } }
+@keyframes cei-lid { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(18deg); } }
+@keyframes cei-lift { 0%, 60%, 100% { transform: translateY(0); } 78% { transform: translateY(-3px); } }
+@keyframes cei-pulse { from { stroke-dashoffset: 100; } 60%, to { stroke-dashoffset: 0; } }
+@keyframes cei-snip { 50% { transform: rotate(-9deg); } }
+@keyframes cei-snipb { 50% { transform: rotate(9deg); } }
+@keyframes cei-write { 50% { transform: translate(-5px, 1px); } }
+@keyframes cei-tilt { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes cei-bounce { 0%, 100% { transform: translateY(5px); } 50% { transform: translateY(-9px); } }
+@keyframes cei-hop { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-2px); } }
+@keyframes cei-wave { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+@keyframes cei-drift { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
+@keyframes cei-nudge { 50% { transform: translate(1.5px, -1.5px); } }
+@keyframes cei-down { 50% { transform: translateY(3px); } }
+@keyframes cei-drop { from { opacity: 1; transform: translateY(-1px); } to { opacity: 0; transform: translateY(6px); } }
+@keyframes cei-dash { to { stroke-dashoffset: -13; } }
+@keyframes cei-turn { to { transform: rotate(360deg); } }
+@keyframes cei-beat { 50% { transform: scale(1.12); } }
+@keyframes cei-soft { 50% { transform: scale(1.04); } }
+.cei-still * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .cei-icon * { animation: none !important; } }</style><path d="M5 8 H43 V40 H5 Z" fill="#eceff1" stroke="#78909c" stroke-width="4"/><path d="M12 11 V37 M18 11 V37 M24 11 V37 M30 11 V37 M36 11 V37" stroke="#90a4ae" stroke-width="2.6"/><g class="cei-drift"><circle cx="24" cy="24" r="10.5" fill="#26a69a"/><path d="M18.5 25 A6 6 0 0 1 28 19.5 M29.5 23 A6 6 0 0 1 20 28.5" stroke="#fff" stroke-width="2.6"/><path d="M29.5 16.5 V21 H25 Z M18.5 31.5 V27 H23 Z" fill="#fff"/></g></svg>

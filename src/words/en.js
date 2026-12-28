@@ -129,7 +129,7 @@ tabletennis: table tennis, ping pong, pingpong
 badminton: badminton*
 boxing: boxing*, boxing match, kickboxing*
 archery: archery*
-surfing: surf*, surf lesson, windsurf*, paddle board*
+surfing: surf*, surf lesson, windsurf*
 diving: diving*, scuba*, snorkel*, dive course
 curling: curling*
 rollerskate: roller skat*, rollerskat*, inline skating, roller disco
@@ -303,7 +303,7 @@ pancakes: pancake*, shrove tuesday
 waffle: waffle*
 fondue: fondue*
 shopping: shopping*, grocer*, groceries, supermarket*, market, farmers market, black friday, mall
-money: bank, bank*, tax*, tax return, accountant*, insurance*, mortgage*, rent due, pay rent, invoice*, crypto*, bill*, loan*
+money: bank, bank*, tax*, tax return, accountant*, insurance*, mortgage*, rent due, pay rent, crypto*, loan*
 salary: salary*, payday, pay day, wage*, pay rise, payroll
 piggybank: savings*, piggy bank, pocket money, allowance
 fleamarket: flea market*, yard sale*, garage sale*, car boot sale, jumble sale, thrift*
@@ -517,8 +517,71 @@ flag-cn: china, china trip, beijing, shanghai
 flag-in: india, india trip, holi
 flag-th: thailand*, bangkok, phuket
 flag-jm: jamaica*, reggae*
+raisedbed: raised bed*, vegetable bed*, garden bed*
+weeds: weeding, weeds, pull weeds
+pruning: prune, pruning*, prune trees, prune roses, trim tree*, tree trimming
+descale: descal*, descale coffee machine, descale kettle
+filter: filter, filters, change filter*, filter change*, replace filter*, air filter*, water filter*
+curtains: curtains, hang curtains
+carpet: carpet*, rug, rugs, carpet cleaning
+clothesdonation: clothes donation*, donate clothes, clothing drive*, old clothes
+hazardous: hazardous waste*, household chemicals, toxic waste
+fuel: refuel*, fuel, gas station, petrol*, fill up the car, get gas
+vignette: vignette*, toll, toll sticker, road toll
+rentalcar: rental car*, car rental*, rent a car, hire car*, car hire
+invoice: invoice*, bill, bills, *bills, electricity bill, phone bill, pay bill*
+contractend: cancel subscription*, cancel contract, cancel membership, contract ends, contract end, subscription ends, notice period
+voucher: voucher*, gift card*, coupon*, gift voucher*
+warranty: warranty*, warranty expires, guarantee*
+returns: return package, return parcel, return order, returns, return deadline, send back
+donation: donation*, donate, fundraising*
+blood: donating blood
+colonoscopy: colonoscop*, endoscop*, gastroscop*
+deworming: deworm*, worming, flea and worm treatment
+period: period, menstrua*, period starts, period due
+fertility: ovulation*, fertility*, fertile window, ivf
+supportgroup: support group*, alcoholics anonymous, grief group
+eyelashes: eyelash*, lashes, lash lift, lash extensions, lash appointment
+waxing: waxing*, sugaring, hair removal, bikini wax
+sunbed: tanning*, sunbed*, solarium*, spray tan
+dirndl: dirndl*, lederhosen, folk costume
+shoemaker: shoemaker*, cobbler*, shoe repair*
+padel: padel*, squash
+sup: stand up paddl*, paddleboard*, paddle board*, sup
+wrestling: wrestl*
+canyoning: canyoning*, canyoneering
+bungee: bungee*, bungy*
+quad: quad bike*, quad biking, atv, quad tour
+segway: segway*
+krampus: krampus*
+mosque: mosque*, friday prayer*, jumuah
+confession: confession, go to confession
+ashcross: ash wednesday
+fasting: fasting*, fast day, intermittent fasting
+gravestone: cemetery*, graveyard*, grave, visit grave, headstone*
+bouncycastle: bouncy castle*, bounce house*, inflatable castle
+modelmaking: model building, model railway, model train*, model kit*, scale model*
+drone: drone, drones, drone flight*, fly drone, fly the drone
+diary: diary, journaling, write journal
+kebab: kebab*, doner*, gyros, shawarma*, falafel*
+update: software update*, system update*, firmware*, updates
+alarmsystem: alarm system*, burglar alarm*, security system*
+flood: flood*, flooding
+blasting: blasting, demolition*, controlled explosion
+health: cardiolog*, ecg, ekg
+dumbbell: zumba*, aerobics
+motorbike: motocross*, enduro*
+briefcase: internship*, apprenticeship*
+blackboard: university lecture
+graduation: bachelor thesis, master thesis, thesis*
+grandma: senior citizens*, seniors
+ring: jeweler*, jeweller*
+cleaning: declutter*, clear out*
+presentation: info evening*, information evening*
 `,
   weak: `
+update: update
+bed: sleep in, lie in
 parcel: delivery*, deliveries
 house: visit*, home, visitors, guests, house, homeowners association, landlord*
 mom: mom, mum, mother, mommy, mummy
